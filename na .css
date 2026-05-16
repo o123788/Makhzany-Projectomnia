@@ -1,0 +1,12 @@
+.navbar { display: flex; justify-content: space-between; align-items: center; padding: 10px 20px; background: #fff; direction: rtl; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+.actions-part { display: flex; align-items: center; gap: 20px; } /* لضمان إنهم جنب بعض */
+.bell-wrapper { position: relative; cursor: pointer; font-size: 22px; color: #555; }
+.badge { position: absolute; top: -5px; right: -5px; background: red; color: white; border-radius: 50%; padding: 2px 6px; font-size: 10px; }
+
+.dropdown { 
+    display: none; position: absolute; top: 35px; left: 0; width: 260px; 
+    background: white; border: 1px solid #ddd; border-radius: 8px; z-index: 9999; 
+}
+.notif-item { padding: 10px; border-bottom: 1px solid #eee; font-size: 13px; text-align: right; }
+.unread { background: #f0f7ff; border-right: 3px solid #0984e3; }
+.logout-btn { font-size: 20px; color: #ff7675; cursor: pointer; }

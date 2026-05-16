@@ -1,0 +1,486 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* كود التجاوب مع جميع الأجهزة */
+@media (max-width: 768px) {
+    .makhzany-navbar {
+        padding: 0 15px; /* تقليل المسافات الجانبية */
+        height: auto;
+        flex-wrap: wrap; /* السماح للعناصر بالنزول تحت بعضها لو المكان ضيق */
+        padding-top: 10px;
+        padding-bottom: 10px;
+    }
+
+    .brand-area {
+        order: 1; /* اللوجو يفضل أول حاجة */
+    }
+
+    .actions-area {
+        order: 2; /* الأيقونات تيجي بعد اللوجو */
+        gap: 5px;
+    }
+
+    .center-tools {
+        order: 3; /* البحث والتاريخ ينزلوا في سطر جديد تحت */
+        position: static; /* إلغاء السنترة المطلقة عشان ما يغطوش على الكلام */
+        transform: none;
+        flex-direction: column; /* البحث فوق التاريخ */
+        gap: 10px;
+        width: 100%;
+        margin-top: 15px;
+    }
+
+    .search-wrapper {
+        width: 100%; /* البحث ياخد العرض كامل في الموبايل */
+    }
+
+    .live-clock {
+        width: 100%;
+        justify-content: center;
+    }
+    
+    .nav-icon-btn {
+        width: 40px; /* تصغير الأيقونات شوية في الموبايل */
+        height: 40px;
+        font-size: 18px;
+    }
+
+    .nav-dropdown {
+        width: 95vw; /* القائمة المنسدلة تاخد عرض الموبايل تقريباً */
+        left: 2.5vw;
+    }
+}
+@media (max-width: 768px) {
+    .requests-grid { /* أو أي كلاس شايل الكروت */
+        grid-template-columns: 1fr !important; /* الكروت تيجي تحت بعضها مش جنبه بعض */
+        gap: 15px;
+    }
+}
+
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f6f9;
+    text-align: center;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 50px;
+    width: 80%;
+    height: 220%;
+    margin: 40px auto;
+    justify-content: flex-end;
+}
+
+.card {
+    background: white;
+    padding: 40px 0;
+    border-radius: 15px;
+    box-shadow: 0 8px 15px rgba(0,0,0,0.1);
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    position: relative;
+    text-align: center;
+}
+
+.card:hover {
+    transform: translateY(-10px) scale(1.08);
+    box-shadow: 0 25px 45px rgba(0,0,0,0.35);
+}
+
+/* شريط المخزون */
+.stock-bar {
+    width: 80%;
+    height: 12px;
+    background: #ddd;
+    border-radius: 10px;
+    margin: 12px auto 0;
+    overflow: hidden;
+}
+
+.stock-fill {
+    height: 100%;
+    width: 100%;
+    border-radius: 10px;
+    transition: width 0.3s, background-color 0.3s;
+}
+
+/* كارت البروفايل المنسدل - تصميم عصري */
+.profile-dropdown-card {
+    display: none;
+    position: absolute;
+    top: 75px;
+    left: 20px;
+    width: 320px;
+    background: #ffffff;
+    border-radius: 20px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+    border: 1px solid rgba(0,0,0,0.05);
+    z-index: 3000;
+    overflow: hidden;
+    direction: rtl;
+    animation: slideIn 0.3s ease-out;
+}
+
+@keyframes slideIn {
+    from { opacity: 0; transform: translateY(-20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* واجهة العرض الداخلي */
+.profile-card-content {
+    padding: 0;
+}
+
+.profile-header-gradient {
+    background: linear-gradient(135deg, #007bff 0%, #00d4ff 100%);
+    height: 80px;
+    position: relative;
+}
+
+.profile-avatar-wrapper {
+    width: 80px;
+    height: 80px;
+    background: #fff;
+    border-radius: 50%;
+    margin: -40px auto 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    position: relative;
+    border: 4px solid #fff;
+}
+
+.profile-avatar-wrapper i {
+    font-size: 45px;
+    color: #007bff;
+}
+
+/* الأزرار الاحترافية */
+.btn-modern {
+    width: 100%;
+    padding: 12px;
+    border: none;
+    border-radius: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s active;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.btn-primary-edit {
+    background: #007bff;
+    color: white;
+}
+
+.btn-primary-edit:hover {
+    background: #0056b3;
+    transform: scale(1.02);
+}
+
+.btn-success-save {
+    background: #28a745;
+    color: white;
+}
+
+.btn-success-save:hover {
+    background: #218838;
+    box-shadow: 0 4px 12px rgba(40, 167, 69, 0.3);
+}
+
+.btn-outline-cancel {
+    background: #f8f9fa;
+    color: #666;
+    border: 1px solid #ddd;
+}
+
+.btn-outline-cancel:hover {
+    background: #e2e6ea;
+}
+
+/* المدخلات المنسقة */
+.input-group-modern {
+    margin-bottom: 15px;
+    text-align: right;
+}
+
+.input-group-modern label {
+    font-size: 13px;
+    font-weight: 600;
+    color: #444;
+    margin-bottom: 6px;
+    display: block;
+}
+
+.input-modern {
+    width: 100%;
+    padding: 12px;
+    border: 2px solid #eee;
+    border-radius: 10px;
+    font-size: 14px;
+    transition: 0.3s;
+    box-sizing: border-box;
+}
+
+.input-modern:focus {
+    border-color: #007bff;
+    outline: none;
+    background: #fcfdff;
+}
+
+/* التدرجات اللونية */
+.stock-high { background-color: #28a745 !important; }        /* أخضر - ممتاز */
+.stock-medium-high { background-color: #17a2b8 !important; } /* لبني/أزرق - جيد */
+.stock-medium-low { background-color: #ffc107 !important; }  /* أصفر - متوسط */
+.stock-low { background-color: #fd7e14 !important; }         /* برتقالي - منخفض */
+.stock-danger { background-color: #dc3545 !important; }      /* أحمر - حرج */
+.stock-empty { background-color: #6c757d !important; }       /* رمادي - نفذ */
+/* السلة */
+.cart {
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #fff;
+    border-radius: 50px;
+    padding: 10px 15px;
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+    transition: 0.3s;
+    z-index: 1000;
+    width: 700px;
+    justify-content: center;
+    box-shadow: 0 0 10px rgba(27,11,200,0.1),
+                0 0 25px rgba(0,0,0,0.2);
+}
+
+.cart:hover {
+    transform: translateX(-50%) scale(1.1);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+}
+
+.cart-icon { font-size: 24px; }
+.cart-count {
+    background: red;
+    color: white;
+    font-weight: bold;
+    padding: 2px 8px;
+    border-radius: 50%;
+    margin-left: 8px;
+    font-size: 14px;
+}
+
+.cart-dropdown {
+    position: absolute;
+    bottom: 60px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 450px;
+    background: #fff;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+    padding: 15px;
+    display: none;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.cart-dropdown h3 { margin: 0 0 10px 0; font-size: 16px; text-align: center; }
+.cart-dropdown ul { list-style: none; padding: 0; margin: 0; max-height: 200px; overflow-y: auto; }
+.cart-dropdown li {
+    display: flex;
+    justify-content: space-between;
+    border-bottom: 1px solid #eee;
+    align-items: center;
+    padding: 12px 10px;
+    font-size: 16px;
+    direction: rtl;
+}
+.cart-dropdown button {
+    background: #28a745;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    padding: 8px;
+    cursor: pointer;
+    width: 100%;
+}
+.cart-dropdown button:hover { background: #218838; }
+.cart-dropdown li button {
+    background: red;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    padding: 4px 8px;
+    font-size: 14px;
+    width: auto;
+    cursor: pointer;
+}
+
+.card-img{
+    width: 80px;
+    height: 80px;
+    object-fit: contain;
+    display: block;
+    margin: 0 auto 10px;
+
+}
+
+
+.main-title {
+  font-family: 'Verdana', sans-serif;
+  font-size: 32px;
+  color: #1f3b4d;
+  text-align: center;
+  margin: 20px 0;
+
+  /* الخط تحت العنوان */
+  border-bottom: 3px solid #3498db; /* سمك ولون الخط */
+  display: inline-block; /* عشان الخط يلتزم بطول النص فقط */
+  padding-bottom: 5px; /* مسافة بين النص والخط */
+}
+/* النقطة الحمراء فوق الجرس */
+#notif-badge {
+    position: absolute;
+    top: -5px;
+    right: -5px;
+    background: #ff3b30;
+    color: white;
+    font-size: 12px; /* تكبير خط الرقم */
+    font-weight: bold;
+    padding: 3px 7px;
+    border-radius: 50%;
+    border: 2px solid #fff;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+}
+
+/* الكارت المنبثق (الإشعارات) */
+.notif-dropdown {
+    display: none;
+    position: absolute;
+    top: 55px; /* مسافة من الجرس */
+    left: -50px; /* ضبط المكان ليكون متوسطاً */
+    width: 350px; /* تكبير عرض الكارت */
+    background: #fff;
+    border-radius: 15px; /* حواف أكثر نعومة */
+    box-shadow: 0 12px 40px rgba(0,0,0,0.2);
+    z-index: 2000;
+    border: 1px solid #ddd;
+    overflow: hidden;
+    animation: fadeIn 0.3s ease-in-out;
+}
+
+/* رأس الكارت */
+.notif-header {
+    padding: 15px 20px;
+    background: #f8f9fa;
+    border-bottom: 2px solid #eee;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.notif-header span {
+    font-size: 1.1rem; /* تكبير كلمة التنبيهات */
+    font-weight: 800;
+    color: #1a73e8;
+}
+
+.notif-header button {
+    background: #feeceb;
+    border: none;
+    color: #d93025;
+    font-size: 0.85rem;
+    padding: 5px 10px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+/* قائمة الإشعارات */
+#notif-list {
+    max-height: 400px; /* زيادة طول القائمة */
+    overflow-y: auto;
+}
+
+.notif-item {
+    padding: 18px 20px; /* زيادة الحشو الداخلي */
+    border-bottom: 1px solid #f1f1f1;
+    text-align: right;
+    display: flex;
+    flex-direction: column;
+    gap: 8px; /* مسافة بين النص والوقت */
+}
+
+.notif-item:hover {
+    background: #f8fbff;
+}
+
+/* تصميم الرسالة نفسها */
+.notif-msg {
+    font-size: 1rem; /* تكبير حجم خط الرسالة */
+    color: #222;
+    line-height: 1.6;
+    font-weight: 500;
+}
+
+/* تصميم الوقت */
+.notif-time {
+    font-size: 0.8rem;
+    color: #777;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+/* إشعار "غير مقروء" */
+.notif-item.unread {
+    background: #f0f7ff;
+    border-right: 5px solid #1a73e8; /* خط أزرق عريض */
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-15px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+.notif-item {
+    padding: 10px;
+    border-bottom: 1px solid #eee;
+    text-align: right;
+    background: #fff;
+}
+.notif-item.unread {
+    background: #f0f7ff; /* لون مميز للإشعارات غير المقروءة */
+    border-right: 4px solid #0984e3;
+}

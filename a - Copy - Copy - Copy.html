@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لوحة تحكم الرئيس | MAKHZANY</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+        <link rel="shortcut icon" href="media/logo.jpg" stype="icon"> 
+    <link rel="stylesheet" href="a - Copy - Copy - Copy.css">
+    <style>
+        /* تنسيق الجدول الاحترافي */
+        .modern-table-container {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            overflow: hidden;
+            margin: 20px auto;
+            max-width: 95%;
+            border: 1px solid #e1e8f0;
+        }
+
+        .pro-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-family: 'Cairo', sans-serif;
+        }
+
+        .pro-table thead tr {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: #ffffff;
+            text-align: right;
+        }
+
+        .pro-table th {
+            padding: 18px 15px;
+            font-weight: 700;
+            text-transform: uppercase;
+            font-size: 15px;
+            letter-spacing: 0.5px;
+        }
+
+        .pro-table tbody tr {
+            border-bottom: 1px solid #f1f4f8;
+            transition: background 0.3s ease;
+        }
+
+        .pro-table tbody tr:hover {
+            background-color: #f8fbff;
+        }
+
+        .pro-table td {
+            padding: 15px;
+            color: #444;
+            font-size: 14px;
+            vertical-align: middle;
+        }
+
+        /* تنسيق خانة الإدخال داخل الجدول */
+        .table-input {
+            width: 80px;
+            padding: 8px;
+            border: 2px solid #dce4ec;
+            border-radius: 8px;
+            text-align: center;
+            font-weight: bold;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+
+        .table-input:focus {
+            border-color: #3498db;
+        }
+
+        /* تنسيق زر الحفظ داخل الجدول */
+        .table-save-btn {
+            background: #27ae60;
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            margin: auto;
+        }
+
+        .table-save-btn:hover {
+            background: #219150;
+            transform: scale(1.05);
+        }
+
+        /* إخفاء السكرول المزدوج */
+        body { overflow-x: hidden; }
+    </style>
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="nav-right">
+        <span class="brand-name">MAKHZANY</span>
+    </div>
+
+    <div class="nav-center">
+        <div class="search-wrapper">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input type="text" placeholder="بحث عن طلبات...">
+        </div>
+        <div class="date-chip">
+            <i class="fa-solid fa-calendar-days"></i>
+            <span id="liveClock"></span>
+        </div>
+    </div>
+    <div class="nav-left">
+        <div class="icon-btn logout-btn" onclick="confirmLogout()" title="تسجيل خروج">
+            <i class="fa-solid fa-power-off"></i>
+        </div>
+        <a href="help.html" style="text-decoration: none; color: inherit;">
+    <div class="icon-btn help-btn" title="مساعدة">
+        <i class="fa-solid fa-circle-question"></i>
+    </div>
+</a>
+        <div class="icon-btn bell-btn" onclick="toggleNotifs(event)" title="الإشعارات">
+            <i class="fa-solid fa-bell"></i>
+            <span class="badge" id="notifBadge" style="display: none;">0</span>
+            <div id="notifMenu" class="dropdown-panel">
+                <div class="panel-header">
+                    <span>إشعارات النظام</span>
+                    <small onclick="markAllAsRead()" style="cursor:pointer; color:#0984e3;">تحديد الكل كمقروء</small>
+                </div>
+                <div id="notifList" class="panel-body">
+                    <div class="empty-notif" id="emptyNotif">لا توجد إشعارات جديدة</div>
+                </div>
+            </div>
+        </div>
+        <div class="icon-btn user-btn" onclick="openProfileModal()" title="حسابي">
+            <i class="fa-solid fa-user-gear"></i>
+        </div>
+    </div>
+</nav>
+<!-- نافذة تعديل بيانات الحساب -->
+<div id="userProfileModal" style="display:none; position:fixed; z-index:9999; left:0; top:0; width:100%; height:100%; background:rgba(0,0,0,0.6); direction:rtl; align-items:center; justify-content:center;">
+    <div style="background:#fff; padding:30px; width:350px; border-radius:20px; box-shadow: 0 15px 30px rgba(0,0,0,0.2); text-align:right;">
+        <h3 style="color:#1e3c72; margin-bottom:20px; text-align:center;">تعديل بيانات الحساب</h3>
+        
+        <label>الاسم:</label>
+        <input type="text" id="editName" style="width:100%; padding:10px; margin-bottom:15px; border:1px solid #ddd; border-radius:8px;">
+        
+        <label>التخصص:</label>
+        <input type="text" id="editSpec" style="width:100%; padding:10px; margin-bottom:15px; border:1px solid #ddd; border-radius:8px;">
+        
+        <label>كلمة المرور:</label>
+        <input type="text" id="editPass" style="width:100%; padding:10px; margin-bottom:20px; border:1px solid #ddd; border-radius:8px;">
+        
+        <div style="display:flex; gap:10px;">
+            <button onclick="saveProfileChanges()" style="flex:1; background:#2ecc71; color:white; border:none; padding:12px; border-radius:10px; cursor:pointer;">حفظ</button>
+            <button onclick="closeProfileModal()" style="flex:1; background:#95a5a6; color:white; border:none; padding:12px; border-radius:10px; cursor:pointer;">إلغاء</button>
+        </div>
+    </div>
+</div>
+
+<div class="side-decorators">
+    <div class="side-img right-side"><img src="media/lo.png"></div>
+    <div class="side-img left-side"><img src="media/فف.png"></div>
+</div>
+
+<div class="container">
+    <div id="dashboardGrid" class="hero-grid">
+        <div class="card-large" onclick="showRequestsGrid()" style="position: relative;">
+            <span id="notif-dot" style="display: none; position: absolute; top: 10px; right: 10px; width: 12px; height: 12px; background-color: red; border-radius: 50%; border: 2px solid white; z-index: 999;"></span>
+            <i class="fa-solid fa-file-invoice main-icon"></i>
+            <h3>إدارة الطلبات</h3>
+            <p>متابعة واعتماد طلبات الأمين</p>
+        </div>
+
+        <div class="card-large" onclick="showDashboard()">
+            <i class="fa-solid fa-gears main-icon"></i>
+            <h3>لوحة التحكم</h3>
+            <p>إعدادات النظام العامة</p>
+        </div>
+
+  <div class="card-large" onclick="showChatPage()" style="cursor: pointer;">
+    <i class="fa-solid fa-headset main-icon"></i>
+    <h3>تواصل معنا</h3>
+    <p>الدعم الفني المباشر</p>
+</div>
+
+    <div class="card-large" onclick="window.location.href='help.html'" style="cursor: pointer;">
+    <i class="fa-solid fa-book-open main-icon"></i>
+    <h3>الإرشادات</h3>
+    <p>دليل الاستخدام والتقارير</p>
+</div>
+
+    <div id="fullDashboardView" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: #f0f4f8; z-index: 9999; overflow-y: auto;">
+        <div style="padding-top: 60px; text-align: center;">
+            <h1 style="color: #2c3e50; margin-bottom: 50px;">إدارة المخازن</h1>
+            <div class="store-grid-container" style="display: flex; justify-content: center; gap: 20px; flex-wrap: wrap; padding: 20px;">
+                <div class="luxury-card" onclick="openStoreData('consumer', 'المستهلك')" style="cursor: pointer;">
+                    <div class="icon-circle blue-bg"><i class="fa-solid fa-cart-flatbed"></i></div>
+                    <h3>المستهلك</h3>
+                </div>
+                <div class="luxury-card" onclick="openStoreData('mostadeem', 'المستديم')" style="cursor: pointer;">
+                    <div class="icon-circle orange-bg"><i class="fa-solid fa-boxes-stacked"></i></div>
+                    <h3>المستديم</h3>
+                </div>
+                <div class="luxury-card" onclick="openStoreData('financial', 'المالي')" style="cursor: pointer;">
+                    <div class="icon-circle green-bg"><i class="fa-solid fa-file-invoice-dollar"></i></div>
+                    <h3>المالي</h3>
+                </div>
+            </div>
+        </div>
+        <div onclick="closeDashboard()" style="position: fixed; bottom: 30px; left: 30px; width: 60px; height: 60px; background: #2c3e50; color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; box-shadow: 0 4px 15px rgba(0,0,0,0.3); z-index: 10001;">
+            <i class="fa-solid fa-house" style="font-size: 24px;"></i>
+        </div>
+    </div>
+
+    <div id="inventorySection" style="display:none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: #f4f7fa; z-index: 10002; overflow-y: auto;">
+        <div style="padding: 40px 20px;">
+            <h2 id="currentStoreTitle" style="text-align: center; color: #2c3e50; font-weight: 900; margin-bottom: 30px;"></h2>
+            
+            <div class="modern-table-container">
+                <table class="pro-table">
+                    <thead>
+                        <tr>
+                            <th><i class="fa-solid fa-tag"></i> اسم الصنف</th>
+                            <th><i class="fa-solid fa-chart-line"></i> الحالة الحالية</th>
+                            <th><i class="fa-solid fa-plus"></i> إضافة كمية</th>
+                            <th><i class="fa-solid fa-check-double"></i> إجراء</th>
+                        </tr>
+                    </thead>
+                    <tbody id="inventoryTableBody">
+                        </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div onclick="backToDashboard()" style="position: fixed; bottom: 30px; left: 30px; width: 60px; height: 60px; background: #34495e; color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; box-shadow: 0 10px 20px rgba(0,0,0,0.2); z-index: 10003; border: 2px solid #fff;">
+            <i class="fa-solid fa-house" style="font-size: 24px;"></i>
+        </div>
+    </div>
+
+ <div id="requestsGrid" class="sub-requests-container" style="display: flex; gap: 20px; justify-content: center; flex-wrap: wrap; padding: 20px;">
+    <div class="sub-card sent-card" onclick="openRequestsPage('accepted', 'الطلبات الواردة')">
+        <div class="card-icon"><i class="fa-solid fa-paper-plane"></i></div>
+        <h3>الطلبات الواردة</h3>
+    </div>
+    
+    <div class="sub-card accepted-card" onclick="openRequestsPage('final_approved', 'الطلبات المقبولة')">
+        <div class="card-icon"><i class="fa-solid fa-circle-check"></i></div>
+        <h3>الطلبات المقبولة</h3>
+    </div>
+    
+    <div class="sub-card rejected-card" onclick="openRequestsPage('final_rejected', 'الطلبات المرفوضة')">
+        <div class="card-icon"><i class="fa-solid fa-circle-xmark"></i></div>
+        <h3>الطلبات المرفوضة</h3>
+    </div>
+</div>
+
+<div id="detailsPage" style="display: none; width: 100%; max-width: 900px; margin: 0 auto; padding: 20px;">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px; direction: rtl;">
+        <h2 id="detailsTitle" style="color: #1e3c72; margin: 0;"></h2>
+        <div onclick="closeDetailsPage()" style="cursor: pointer; width: 45px; height: 45px; background: #fff; border-radius: 50%; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 10px rgba(0,0,0,0.1); color: #1e3c72; font-size: 20px;">
+            <i class="fa-solid fa-arrow-left"></i>
+        </div>
+    </div>
+    <div id="detailsList"></div>
+</div>
+
+
+<!-- صفحة الدردشة الكاملة (تفتح فوق الكروت) -->
+<div id="fullChatView" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: #f0f4f8; z-index: 9999; overflow-y: auto;">
+    
+    <!-- الهيدر الخاص بصفحة الشات -->
+    <div style="background: #1e3c72; padding: 15px 30px; color: white; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 2px 10px rgba(0,0,0,0.2);">
+        <h2 style="margin: 0; font-size: 20px;"><i class="fa-solid fa-comments"></i> مركز دعم العملاء المباشر</h2>
+        <button onclick="closeChatView()" style="background: rgba(255,255,255,0.2); border: none; color: white; padding: 8px 15px; border-radius: 5px; cursor: pointer;">
+            <i class="fa-solid fa-xmark"></i> إغلاق
+        </button>
+    </div>
+
+    <div style="display: flex; height: calc(100vh - 65px); padding: 20px; gap: 20px;">
+        <!-- قائمة المستخدمين يمين -->
+        <div id="adminUsersList" style="width: 300px; background: white; border-radius: 15px; box-shadow: 0 5px 15px rgba(0,0,0,0.05); overflow-y: auto;">
+            <div style="padding: 15px; border-bottom: 1px solid #eee; font-weight: bold; color: #1e3c72; text-align: center;">المحادثات الواردة</div>
+            <!-- الأسماء تظهر هنا -->
+        </div>
+
+        <!-- نافذة المحادثة يسار -->
+        <div style="flex: 1; background: white; border-radius: 15px; box-shadow: 0 5px 15px rgba(0,0,0,0.05); display: flex; flex-direction: column; overflow: hidden;">
+            <div id="activeChatUserHeader" style="padding: 15px; background: #f8fafc; border-bottom: 1px solid #eee; font-weight: bold; color: #333; display: none;">
+                <i class="fa-solid fa-user-circle"></i> <span id="currentChattingWith"></span>
+            </div>
+            
+            <div id="adminChatBody" style="flex: 1; padding: 20px; overflow-y: auto; background: #fff; display: flex; flex-direction: column; gap: 10px;">
+                <div style="margin: auto; text-align: center; color: #ccc;">
+                    <i class="fa-solid fa-comment-dots fa-4x"></i>
+                    <p>اختر مستخدماً لبدء الرد عليه</p>
+                </div>
+            </div>
+
+            <div id="chatInputArea" style="padding: 15px; background: #f8fafc; border-top: 1px solid #eee; display: none; gap: 10px;">
+                <input type="text" id="adminReplyInput" placeholder="اكتب ردك هنا..." style="flex: 1; padding: 12px; border: 1px solid #ddd; border-radius: 10px; outline: none;">
+                <button onclick="sendAdminReply()" style="background: #1e3c72; color: white; border: none; padding: 0 25px; border-radius: 10px; cursor: pointer;">إرسال</button>
+            </div>
+        </div>
+    </div>
+</div>
+<script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+<script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
+<script>
+  const firebaseConfig = {
+    apiKey: "AIzaSyCCBoPAu7KHEoCHnP7xyi9GjCXr5A2-APc",
+    authDomain: "storesystem-1c91e.firebaseapp.com",
+    databaseURL: "https://storesystem-1c91e-default-rtdb.firebaseio.com",
+    projectId: "storesystem-1c91e",
+    storageBucket: "storesystem-1c91e.firebasestorage.app",
+    messagingSenderId: "935876936635",
+    appId: "1:935876936635:web:44b90cdd2840a1b68efa9e"
+  };
+  if (!firebase.apps.length) { firebase.initializeApp(firebaseConfig); }
+</script>
+<script src="a - Copy - Copy - Copy.js"></script>
+</body>
+</html>

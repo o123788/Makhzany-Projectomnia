@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لوحة تحكم الوكيل</title>
+
+    <link rel="shortcut icon" href="media/logo.jpg" type="icon">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+        <link rel="shortcut icon" href="media/logo.jpg" stype="icon"> 
+    <link rel="stylesheet" href="wak.css">
+</head>
+
+<body>
+
+<!-- HEADER -->
+<div class="dean-header">
+
+    <!-- يمين: الصورة + الاسم + الوصف -->
+    <div class="header-right">
+
+        <div class="dean-img-wrapper">
+            <img id="profileImg" src="images/dean.jpg" class="dean-img">
+
+            <label for="upload-photo" class="upload-icon">
+                <i class="fas fa-camera"></i>
+            </label>
+
+            <input type="file" id="upload-photo" accept="image/*" hidden>
+        </div>
+
+        <div class="dean-info">
+            <h2 id="userName">د. مستخدم</h2>
+            <p>وكيل كلية التربية النوعية</p>
+        </div>
+
+    </div>
+
+    <!-- شمال: زر الخروج -->
+    <div class="dean-action">
+        <button id="logoutBtn">تسجيل خروج</button>
+    </div>
+
+</div>
+
+<!-- CARDS -->
+<div class="cards">
+    <div class="card blue"><h2 id="total">0</h2><p>إجمالي الطلبات</p></div>
+    <div class="card orange"><h2 id="pending">0</h2><p>قيد التنفيذ</p></div>
+    <div class="card red"><h2 id="rejected">0</h2><p>مرفوضة</p></div>
+    <div class="card green"><h2 id="completed">0</h2><p>مكتملة</p></div>
+    <div class="card purple"><h2 id="today">0</h2><p>طلبات اليوم</p></div>
+    <div class="card teal"><h2 id="week">0</h2><p>طلبات الأسبوع</p></div>
+    <div class="card pink"><h2 id="month">0</h2><p>طلبات الشهر</p></div>
+</div>
+
+<!-- CHART -->
+<div class="middle">
+    <div class="chart-box">
+        <h3>الطلبات حسب المخزن</h3>
+
+        <div class="chart-container">
+            <canvas id="myChart"></canvas>
+        </div>
+
+    </div>
+</div>
+
+<!-- FIREBASE -->
+<script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+<script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
+
+<script>
+const firebaseConfig = {
+    apiKey: "AIzaSyCCBoPA...",
+    authDomain: "storesystem-1c91e.firebaseapp.com",
+    databaseURL: "https://storesystem-1c91e-default-rtdb.firebaseio.com",
+    projectId: "storesystem-1c91e",
+};
+firebase.initializeApp(firebaseConfig);
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="wak.js"></script>
+
+</body>
+</html>

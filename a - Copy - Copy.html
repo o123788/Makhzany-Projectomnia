@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لوحة التحكم | الإدارة</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="a - Copy - Copy.css">
+    <style>
+        /* إضافة سريعة لضمان ظهور المودال فوق كل شيء */
+        .profile-modal-overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.6);
+            display: none; /* يتم فتحه بالجافا سكريبت */
+            align-items: center;
+            justify-content: center;
+            z-index: 100000;
+            backdrop-filter: blur(5px);
+        }
+        .avatar-circle {
+            width: 35px; height: 35px; background: #0984e3; color: white;
+            border-radius: 50%; display: flex; align-items: center;
+            justify-content: center; font-weight: bold; border: 2px solid #fff;
+        }
+        .user-profile-section {
+            display: flex; align-items: center; gap: 10px; cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    
+<nav class="navbar">
+    <div class="nav-right">
+        <span class="brand-name">MAKHZANY</span>
+    </div>
+
+    <div class="nav-center">
+        <div class="search-wrapper">
+            <input type="text" id="navSearch" placeholder="بحث  ...">
+            <i class="fa-solid fa-magnifying-glass"></i>
+        </div>
+        <div class="date-chip">
+            <i class="fa-solid fa-calendar-check"></i>
+            <span id="liveClock"></span>
+        </div>
+    </div>
+
+    <div class="nav-left">
+        <div class="icon-btn logout-btn" onclick="logout()" title="خروج">
+            <i class="fa-solid fa-right-from-bracket"></i>
+        </div>
+      <a href="help.html" style="text-decoration: none; color: inherit;">
+    <div class="icon-btn help-btn" title="مساعدة">
+        <i class="fa-solid fa-circle-question"></i>
+    </div>
+</a>
+        <div class="icon-btn bell-btn" title="إشعارات" onclick="toggleNotifMenu(event)">
+            <i class="fa-solid fa-bell"></i>
+            <span class="badge" id="notifBadge">0</span>
+            <div id="notifMenu" class="notif-dropdown">
+                <div class="notif-header">
+                    <span>التنبيهات الجديدة</span>
+                    <button onclick="clearNotifs(event)">مسح الكل</button>
+                </div>
+                <div id="notifList" class="notif-body">
+                    <div class="empty-msg">لا توجد طلبات جديدة حالياً</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="user-profile-section" onclick="toggleUserDropdown(event)">
+            <span id="navUserName" class="user-name-text">أمنية وجيه</span>
+            <div id="userNameShort" class="avatar-circle">أم</div>
+        </div>
+    </div>
+</nav>
+
+<div id="profileModal" class="profile-modal-overlay" onclick="closeProfileModal()">
+    <div class="profile-card-container" onclick="event.stopPropagation()">
+        <div class="profile-header-blue">
+            <button class="btn-close-modal" onclick="closeProfileModal()">&times;</button>
+            <div class="user-icon-large"><i class="fa-solid fa-circle-user"></i></div>
+            <h3>ملف المستخدم</h3>
+        </div>
+
+        <div id="profileView" class="profile-content">
+            <div class="profile-info-row"><strong>الاسم:</strong> <span id="viewName"></span></div>
+            <div class="profile-info-row"><strong>التخصص:</strong> <span id="viewSpec"></span></div>
+            <div class="profile-info-row"><strong>الرتبة:</strong> <span id="viewRole"></span></div>
+            <div class="profile-info-row"><strong>الإيميل:</strong> <span id="viewEmail"></span></div>
+            <button class="action-btn edit-btn" onclick="switchToEdit()">تعديل البيانات <i class="fa-solid fa-user-pen"></i></button>
+        </div>
+
+        <div id="profileEdit" class="profile-content" style="display: none;">
+            <div class="input-group-edit">
+                <label>الاسم الجديد:</label>
+                <input type="text" id="editNameInput">
+            </div>
+            <div class="input-group-edit">
+                <label>كلمة المرور الجديدة:</label>
+                <input type="password" id="editPassInput" placeholder="اتركها فارغة للإبقاء على الحالية">
+            </div>
+            <div class="modal-footer-btns">
+                <button class="action-btn save-btn" onclick="saveNewData()">حفظ التعديلات</button>
+                <button class="action-btn cancel-btn" onclick="closeProfileModal()">إلغاء</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="admin-main-container">
+    <div id="sideDecorators" class="side-icons-wrapper">
+        <div class="side-img right-side"><img src="media/lo.png"></div>
+        <div class="side-img left-side"><img src="media/فف.png"></div>
+    </div>
+
+    <div id="mainAppContainer" class="center-wrapper">
+        <div id="mainDashboard" class="hero-grid">
+            <div class="card-large" onclick="showOrdersMenu()">
+                <i class="fa-solid fa-clipboard-list main-icon"></i>
+                <h3>إدارة الطلبات</h3>
+                <p>متابعة الطلبات وحالاتها</p>
+            </div>
+            <div class="card-large" onclick="showInventoryMenu()">
+                <i class="fa-solid fa-boxes-stacked main-icon"></i>
+                <h3>لوحة التحكم (المخازن)</h3>
+                <p>استعراض كميات المخزون</p>
+            </div>
+        </div>
+
+        <div id="ordersSubMenu" class="hero-grid" style="display:none;">
+            <div class="card-large" onclick="viewOrdersData('pending')">
+                <i class="fa-solid fa-envelope-open-text sub-icon color-pending"></i>
+                <h3>الطلبات من المستخدمين</h3>
+            </div>
+            <div class="card-large" onclick="viewOrdersData('accepted')">
+                <i class="fa-solid fa-circle-check sub-icon color-accepted"></i>
+                <h3>المرسلة للأمين</h3>
+            </div>
+            <div class="card-large" onclick="viewOrdersData('rejected')">
+                <i class="fa-solid fa-circle-xmark sub-icon color-rejected"></i>
+                <h3>الطلبات المرفوضة</h3>
+            </div>
+        </div>
+
+        <div id="inventorySubMenu" class="hero-grid" style="display:none;">
+            <div class="card-large" onclick="viewStockData('consumer')">
+                <i class="fa-solid fa-vial sub-icon"></i>
+                <h3>المخزن المستهلك</h3>
+            </div>
+            <div class="card-large" onclick="viewStockData('permanent')">
+                <i class="fa-solid fa-chair sub-icon"></i>
+                <h3>المخزن المستديم</h3>
+            </div>
+            <div class="card-large" onclick="viewStockData('financial')">
+                <i class="fa-solid fa-money-bill-transfer sub-icon"></i>
+                <h3>المخزن المالي</h3>
+            </div>
+        </div>
+
+        <div id="detailsView" class="details-container" style="display:none; width: 100%;">
+            <h2 id="viewTitle" class="section-title"></h2>
+            <div id="dataContent"></div>
+        </div>
+    </div>
+</div>
+
+<div id="globalBackBtn" class="back-btn" onclick="handleBack()" style="display:none;">
+    <i class="fa-solid fa-arrow-left"></i> رجوع
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+<script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
+<script>
+    const firebaseConfig = {
+        apiKey: "AIzaSyCCBoPAu7KHEoCHnP7xyi9GjCXr5A2-APc",
+        databaseURL: "https://storesystem-1c91e-default-rtdb.firebaseio.com",
+        projectId: "storesystem-1c91e",
+    };
+    if (!firebase.apps.length) { firebase.initializeApp(firebaseConfig); }
+</script>
+<script src="a - Copy - Copy.js"></script>
+</body>
+</html>

@@ -1,0 +1,233 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* كود التجاوب مع جميع الأجهزة */
+@media (max-width: 768px) {
+    .makhzany-navbar {
+        padding: 0 15px; /* تقليل المسافات الجانبية */
+        height: auto;
+        flex-wrap: wrap; /* السماح للعناصر بالنزول تحت بعضها لو المكان ضيق */
+        padding-top: 10px;
+        padding-bottom: 10px;
+    }
+
+    .brand-area {
+        order: 1; /* اللوجو يفضل أول حاجة */
+    }
+
+    .actions-area {
+        order: 2; /* الأيقونات تيجي بعد اللوجو */
+        gap: 5px;
+    }
+
+    .center-tools {
+        order: 3; /* البحث والتاريخ ينزلوا في سطر جديد تحت */
+        position: static; /* إلغاء السنترة المطلقة عشان ما يغطوش على الكلام */
+        transform: none;
+        flex-direction: column; /* البحث فوق التاريخ */
+        gap: 10px;
+        width: 100%;
+        margin-top: 15px;
+    }
+
+    .search-wrapper {
+        width: 100%; /* البحث ياخد العرض كامل في الموبايل */
+    }
+
+    .live-clock {
+        width: 100%;
+        justify-content: center;
+    }
+    
+    .nav-icon-btn {
+        width: 40px; /* تصغير الأيقونات شوية في الموبايل */
+        height: 40px;
+        font-size: 18px;
+    }
+
+    .nav-dropdown {
+        width: 95vw; /* القائمة المنسدلة تاخد عرض الموبايل تقريباً */
+        left: 2.5vw;
+    }
+}
+@media (max-width: 768px) {
+    .requests-grid { /* أو أي كلاس شايل الكروت */
+        grid-template-columns: 1fr !important; /* الكروت تيجي تحت بعضها مش جنبه بعض */
+        gap: 15px;
+    }
+}
+
+:root {
+    --primary-color: #e67e22;
+    --dark-blue: #2c3e50;
+    --soft-bg: linear-gradient(135deg, #eef2f3 0%, #8e9eab 100%);
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    background: var(--soft-bg);
+    font-family: 'Segoe UI', Tahoma, sans-serif;
+    min-height: 100vh;
+    direction: rtl;
+}
+
+/* زر الرجوع العائم أسفل اليسار */
+.floating-back-btn {
+    position: fixed;
+    bottom: 30px;
+    left: 30px; /* تم النقل لليسار */
+    background: var(--dark-blue);
+    padding: 12px 25px;
+    border-radius: 50px;
+    text-decoration: none;
+    color: white;
+    font-weight: bold;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    transition: 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    z-index: 1000;
+}
+
+.floating-back-btn:hover {
+    background: var(--primary-color);
+    transform: scale(1.1);
+}
+
+.scrap-page-container {
+    width: 100%;
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 50px 20px 100px 20px; /* زيادة Padding السفلي عشان الزر مياكلش المحتوى */
+}
+
+.page-main-header {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.header-icon-box {
+    background: white;
+    width: 100px;
+    height: 100px;
+    line-height: 100px;
+    border-radius: 25px;
+    margin: 0 auto 15px;
+    font-size: 50px;
+    color: var(--primary-color);
+    box-shadow: 0 8px 15px rgba(0,0,0,0.1);
+}
+
+.header-title { font-size: 32px; color: var(--dark-blue); }
+
+.scrap-data-card {
+    background: white;
+    border-radius: 35px;
+    padding: 40px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+}
+
+.inner-card-title {
+    font-size: 19px;
+    color: var(--primary-color);
+    font-weight: bold;
+    border-bottom: 2px solid #f9f9f9;
+    padding-bottom: 15px;
+    margin-bottom: 25px;
+}
+
+/* ترتيب عمودي */
+.input-block {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 20px;
+}
+
+.input-block label {
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: #444;
+}
+
+.input-block input, .input-block select, .input-block textarea {
+    padding: 14px;
+    border: 1.5px solid #eee;
+    border-radius: 12px;
+    outline: none;
+    background: #fafafa;
+    transition: 0.3s;
+}
+
+.input-block input:focus, .input-block select:focus, .input-block textarea:focus {
+    border-color: var(--primary-color);
+    background: #fff;
+}
+
+.input-block textarea { height: 100px; resize: none; }
+
+.upload-zone {
+    position: relative;
+    border: 2px dashed #ddd;
+    border-radius: 15px;
+    padding: 25px;
+    text-align: center;
+    background: #fdfdfd;
+}
+
+.upload-zone input { position: absolute; width: 100%; height: 100%; opacity: 0; top: 0; left: 0; cursor: pointer; }
+
+.submit-action-btn {
+    width: 100%;
+    padding: 18px;
+    background: var(--primary-color);
+    color: white;
+    border: none;
+    border-radius: 15px;
+    font-size: 19px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+    margin-top: 10px;
+}
+
+.submit-action-btn:hover { background: #d35400; transform: translateY(-3px); }

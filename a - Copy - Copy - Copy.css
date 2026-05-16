@@ -1,0 +1,553 @@
+@media (max-width: 768px) {
+    .requests-grid { /* أو أي كلاس شايل الكروت */
+        grid-template-columns: 1fr !important; /* الكروت تيجي تحت بعضها مش جنبه بعض */
+        gap: 15px;
+    }
+}
+
+/* كود التجاوب مع جميع الأجهزة */
+@media (max-width: 768px) {
+    .makhzany-navbar {
+        padding: 0 15px; /* تقليل المسافات الجانبية */
+        height: auto;
+        flex-wrap: wrap; /* السماح للعناصر بالنزول تحت بعضها لو المكان ضيق */
+        padding-top: 10px;
+        padding-bottom: 10px;
+    }
+
+    .brand-area {
+        order: 1; /* اللوجو يفضل أول حاجة */
+    }
+
+    .actions-area {
+        order: 2; /* الأيقونات تيجي بعد اللوجو */
+        gap: 5px;
+    }
+
+    .center-tools {
+        order: 3; /* البحث والتاريخ ينزلوا في سطر جديد تحت */
+        position: static; /* إلغاء السنترة المطلقة عشان ما يغطوش على الكلام */
+        transform: none;
+        flex-direction: column; /* البحث فوق التاريخ */
+        gap: 10px;
+        width: 100%;
+        margin-top: 15px;
+    }
+
+    .search-wrapper {
+        width: 100%; /* البحث ياخد العرض كامل في الموبايل */
+    }
+
+    .live-clock {
+        width: 100%;
+        justify-content: center;
+    }
+    
+    .nav-icon-btn {
+        width: 40px; /* تصغير الأيقونات شوية في الموبايل */
+        height: 40px;
+        font-size: 18px;
+    }
+
+    .nav-dropdown {
+        width: 95vw; /* القائمة المنسدلة تاخد عرض الموبايل تقريباً */
+        left: 2.5vw;
+    }
+}
+/* --- 1. الإعدادات العامة --- */
+* { 
+    margin: 0; 
+    padding: 0; 
+    box-sizing: border-box; 
+    font-family: 'Cairo', sans-serif; 
+}
+
+body { 
+    background-color: #f8fafc; 
+    direction: rtl; 
+    overflow-x: hidden;
+}
+
+/* --- 2. الناف بار (Navbar) المطور --- */
+.navbar {
+    display: flex; 
+    justify-content: space-between; 
+    align-items: center;
+    background: rgba(255, 255, 255, 0.95); 
+    height: 80px; 
+    padding: 0 50px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.03); 
+    position: sticky; 
+    top: 0; 
+    z-index: 1000;
+    backdrop-filter: blur(10px); 
+}
+
+.brand-name { 
+    font-size: 26px; 
+    font-weight: 900; 
+    color: #0984e3; 
+    text-shadow: 0 2px 4px rgba(9, 132, 227, 0.1);
+}
+
+.nav-center { 
+    display: flex; 
+    align-items: center; 
+    gap: 25px; 
+}
+
+.search-wrapper { position: relative; }
+.search-wrapper input {
+    background: #f1f5f9; 
+    border: 2px solid transparent; 
+    padding: 12px 45px 12px 20px;
+    border-radius: 15px; 
+    width: 320px; 
+    outline: none; 
+    transition: all 0.4s ease;
+    font-size: 14px;
+}
+.search-wrapper input:focus { 
+    width: 380px; 
+    border-color: #0984e3; 
+    background: #fff; 
+    box-shadow: 0 10px 20px rgba(9, 132, 227, 0.08);
+}
+.search-wrapper i { 
+    position: absolute; 
+    right: 18px; 
+    top: 50%; 
+    transform: translateY(-50%); 
+    color: #94a3b8; 
+}
+
+.date-chip { 
+    background: linear-gradient(135deg, #e0f2fe, #f0f9ff); 
+    color: #0369a1; 
+    padding: 10px 20px; 
+    border-radius: 12px; 
+    font-size: 13px; 
+    font-weight: 800; 
+    display: flex; 
+    align-items: center; 
+    gap: 10px;
+    border: 1px solid rgba(3, 105, 161, 0.1);
+}
+
+/* --- 3. الأيقونات والأزرار --- */
+.nav-left { display: flex; align-items: center; gap: 15px; }
+
+.icon-btn {
+    width: 45px; height: 45px; 
+    display: flex; align-items: center; justify-content: center;
+    background: #f1f5f9; color: #64748b; 
+    border-radius: 14px; cursor: pointer; 
+    transition: all 0.3s ease; position: relative;
+}
+.icon-btn:hover { 
+    background: #fff; color: #0984e3; 
+    transform: translateY(-5px); 
+    box-shadow: 0 10px 15px rgba(0, 0, 0, 0.05);
+    border: 1px solid #e2e8f0;
+}
+
+.badge { 
+    position: absolute; top: -5px; right: -5px; 
+    background: #ef4444; color: #fff; font-size: 10px; 
+    padding: 3px 7px; border-radius: 8px; border: 2px solid #fff; 
+}
+
+/* --- 4. كروت الصفحة الرئيسية (الشبكة الكبيرة) --- */
+.hero-grid { 
+    display: grid; 
+    grid-template-columns: repeat(2, 1fr); 
+    gap: 35px; 
+    max-width: 1000px; 
+    margin: 50px auto; 
+    padding: 20px;
+}
+
+.card-large { 
+    background: #fff; padding: 50px 30px; 
+    border-radius: 28px; text-align: center; cursor: pointer; 
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    border: 1px solid #f1f5f9;
+}
+.card-large:hover { 
+    transform: translateY(-12px); 
+    box-shadow: 0 25px 50px rgba(9, 132, 227, 0.1); 
+    border-color: #0984e3;
+}
+.main-icon { font-size: 60px; color: #0984e3; margin-bottom: 20px; transition: 0.3s; }
+.card-large:hover .main-icon { transform: scale(1.1); }
+
+/* --- 5. شبكة الطلبات الفرعية (التعديل الجديد) --- */
+#requestsGrid {
+    display: none; 
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+    max-width: 1100px;
+    margin: 0 auto;
+    height: calc(100vh - 150px);
+    align-content: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.sub-card {
+    width: 250px !important;    /* عرض ثابت */
+    height: 180px !important;   /* طول ثابت */
+    background: #ffffff;
+    border-radius: 30px;
+    padding: 50px 20px;
+    text-align: center;
+    border: 2px solid transparent;
+    transition: all 0.4s ease;
+    cursor: pointer;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.02);
+}
+
+/* ألوان الكروت الناعمة */
+.sent-card { background: rgba(235, 248, 255, 0.7); }
+.sent-card i { color: #3498db; font-size: 45px; margin-bottom: 20px; }
+
+.accepted-card { background: rgba(240, 253, 244, 0.8); }
+.accepted-card i { color: #22c55e; font-size: 45px; margin-bottom: 20px; }
+
+.rejected-card { background: rgba(254, 242, 242, 0.8); }
+.rejected-card i { color: #ef4444; font-size: 45px; margin-bottom: 20px; }
+
+.sub-card:hover { transform: translateY(-10px); background: #fff; box-shadow: 0 15px 30px rgba(0,0,0,0.1); }
+.sent-card:hover { border-color: #3498db; }
+.accepted-card:hover { border-color: #22c55e; }
+.rejected-card:hover { border-color: #ef4444; }
+
+/* --- 6. المودال (الملف الشخصي) --- */
+.modal-overlay {
+    position: fixed; top: 0; left: 0; 
+    width: 100vw; height: 100vh;
+    background: rgba(15, 23, 42, 0.7); 
+    backdrop-filter: blur(8px); 
+    display: none; 
+    justify-content: center; align-items: center; 
+    z-index: 9999;
+    opacity: 0; transition: opacity 0.3s ease;
+}
+
+.modal-overlay.active { display: flex; opacity: 1; }
+
+.profile-card {
+    background: #fff; width: 400px; padding: 40px 30px;
+    border-radius: 30px; box-shadow: 0 25px 50px rgba(0, 0, 0, 0.3);
+    position: relative; text-align: center;
+    transform: translateY(20px); 
+    transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.modal-overlay.active .profile-card { transform: translateY(0); }
+
+.input-group { text-align: right; margin-bottom: 20px; }
+.input-group label { display: block; font-weight: bold; margin-bottom: 8px; font-size: 14px; color: #1e293b; }
+.input-group input {
+    width: 100%; padding: 12px 15px; border-radius: 12px;
+    border: 1px solid #e2e8f0; outline: none; transition: 0.3s;
+}
+.input-group input:focus { border-color: #0984e3; box-shadow: 0 0 0 4px rgba(9, 132, 227, 0.1); }
+
+/* أزرار المودال */
+.save-btn {
+    width: 100%; padding: 14px;
+    background: linear-gradient(135deg, #0984e3, #00a8ff);
+    color: #fff; border: none; border-radius: 12px;
+    font-size: 16px; font-weight: bold; cursor: pointer;
+    transition: all 0.3s ease; box-shadow: 0 4px 15px rgba(9, 132, 227, 0.2);
+}
+.save-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(9, 132, 227, 0.3); }
+
+.close-modal {
+    position: absolute; top: 15px; right: 15px;
+    width: 35px; height: 35px; background: #f1f5f9;
+    border: none; border-radius: 50%; color: #64748b;
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer; transition: 0.3s;
+}
+.close-modal:hover { background: #ff7675; color: #fff; transform: rotate(90deg); }
+
+/* --- 7. زر الرجوع العائم --- */
+.back-icon-btn {
+    position: fixed; bottom: 40px; left: 40px;
+    width: 60px; height: 60px; background: #fff;
+    color: #64748b; border-radius: 50%; 
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px; cursor: pointer;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    z-index: 1000;
+}
+.back-icon-btn:hover {
+    background: #0984e3; color: #fff;
+    transform: scale(1.15) rotate(-15deg);
+    box-shadow: 0 15px 30px rgba(9, 132, 227, 0.3);
+}
+
+/* --- 8. الإضافات والديكور --- */
+.side-decorators .side-img { position: fixed; top: 100px; z-index: -1; }
+.right-side { right: 25px; } 
+.left-side { left: 25px; }
+.side-img img { width: 65px; opacity: 0.3; }
+/* حاوية الأيقونة لازم تكون Relative عشان القائمة تظهر تحتها بالظبط */
+.bell-btn {
+    position: relative;
+}
+
+/* قائمة التنبيهات المنبثقة */
+/* تنسيق قائمة الإشعارات */
+.dropdown-panel {
+    position: absolute;
+    top: 65px;
+    left: 0;
+    width: 320px;
+    background: #fff;
+    border-radius: 20px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+    display: none;
+    z-index: 1000;
+    border: 1px solid #f1f5f9;
+    overflow: hidden;
+}
+
+.panel-header {
+    padding: 15px 20px;
+    background: #f8fafc;
+    border-bottom: 1px solid #f1f5f9;
+    display: flex;
+    justify-content: space-between;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.panel-body {
+    max-height: 400px;
+    overflow-y: auto;
+}
+
+.notif-item {
+    padding: 15px 20px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    cursor: pointer;
+    transition: 0.3s;
+    border-bottom: 1px solid #f1f5f9;
+}
+
+.notif-item:hover { background: #f0f9ff; }
+
+.notif-item i {
+    width: 40px;
+    height: 40px;
+    background: #e0f2fe;
+    color: #0984e3;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.notif-item span { font-size: 13px; color: #475569; line-height: 1.4; text-align: right; }
+
+.empty-notif { padding: 30px; text-align: center; color: #94a3b8; font-size: 14px; }
+/* أنميشن الظهور */
+@keyframes slideDown {
+    from { opacity: 0; transform: translateY(-10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+.modern-order-card {
+    background: #fff;
+    border-radius: 20px;
+    padding: 20px;
+    position: relative;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+    border: 1px solid #f1f5f9;
+    transition: transform 0.3s ease;
+}
+
+.modern-order-card:hover {
+    transform: translateY(-5px);
+}
+
+.card-tag {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    background: #e0f2fe;
+    color: #0369a1;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: bold;
+}
+
+.user-info {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.user-avatar {
+    width: 45px;
+    height: 45px;
+    background: #0984e3;
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+}
+
+.order-details {
+    background: #f8fafc;
+    padding: 15px;
+    border-radius: 15px;
+    margin-bottom: 20px;
+    text-align: right;
+}
+
+.card-actions {
+    display: flex;
+    gap: 10px;
+}
+
+.card-actions button {
+    flex: 1;
+    padding: 12px;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transition: 0.3s;
+}
+
+.btn-approve { background: #22c55e; color: white; }
+.btn-approve:hover { background: #16a34a; }
+
+.btn-reject { background: #fee2e2; color: #ef4444; }
+.btn-reject:hover { background: #fecaca; }
+.luxury-card {
+        background: rgba(255, 255, 255, 0.95);
+        width: 260px;
+        padding: 40px 20px;
+        border-radius: 30px;
+        text-align: center;
+        cursor: pointer;
+        position: relative;
+        transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        box-shadow: 0 15px 35px rgba(0,0,0,0.05);
+        border: 1px solid rgba(255,255,255,0.3);
+        backdrop-filter: blur(10px);
+    }
+
+    .luxury-card:hover {
+        transform: translateY(-15px) scale(1.05);
+        box-shadow: 0 25px 50px rgba(0,0,0,0.12);
+        background: #ffffff;
+    }
+
+    /* دوائر الأيقونات */
+    .icon-circle {
+        width: 90px;
+        height: 90px;
+        border-radius: 25px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 25px;
+        font-size: 35px;
+        transition: 0.5s;
+    }
+
+    .luxury-card:hover .icon-circle {
+        transform: rotateY(360deg);
+    }
+
+    /* ألوان الخلفيات للأيقونات */
+    .blue-bg { background: linear-gradient(135deg, #e3f2fd, #bbdefb); color: #3498db; }
+    .orange-bg { background: linear-gradient(135deg, #fff3e0, #ffe0b2); color: #e67e22; }
+    .green-bg { background: linear-gradient(135deg, #e8f5e9, #c8e6c9); color: #27ae60; }
+
+    .luxury-card h3 {
+        font-size: 22px;
+        color: #34495e;
+        margin-bottom: 10px;
+        font-weight: 600;
+    }
+
+    .card-status {
+        font-size: 13px;
+        color: #95a5a6;
+        background: #f8f9fa;
+        padding: 5px 15px;
+        border-radius: 20px;
+        display: inline-block;
+    }
+    .user-item {
+    padding: 15px;
+    border-bottom: 1px solid #f1f1f1;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    flex-direction: column;
+}
+.user-item:hover {
+    background-color: #f0f7ff;
+}
+.user-item.active {
+    background-color: #e7f0ff;
+    border-right: 4px solid #1e3c72;
+}
+.msg-time {
+    font-size: 10px;
+    margin-top: 5px;
+    display: block;
+    opacity: 0.8;
+}
+.chat-page-container {
+    display: flex;
+    height: 70vh;
+    background: white;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+}
+
+.users-sidebar { width: 30%; border-left: 1px solid #eee; background: #fcfcfc; }
+.sidebar-header { padding: 20px; background: #1e3c72; color: white; text-align: center; font-weight: bold; }
+.users-list { overflow-y: auto; height: calc(100% - 60px); }
+
+.user-card { 
+    padding: 15px; border-bottom: 1px solid #f0f0f0; cursor: pointer; 
+    transition: 0.3s; display: flex; align-items: center; gap: 10px;
+}
+.user-card:hover { background: #f0f7ff; }
+.user-card.active-user { background: #eef2ff; border-right: 4px solid #1e3c72; }
+
+.chat-area { flex: 1; display: flex; flex-direction: column; background: #fff; }
+.welcome-screen { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; color: #ccc; }
+
+.chat-user-header { padding: 15px; background: #f8fafc; border-bottom: 1px solid #eee; font-weight: bold; color: #1e3c72; }
+.messages-viewport { flex: 1; padding: 20px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; background: #fdfdfd; }
+
+/* فقاعات الرسائل */
+.msg { max-width: 70%; padding: 10px; border-radius: 10px; font-size: 14px; }
+.msg-admin { align-self: flex-start; background: #1e3c72; color: white; }
+.msg-user { align-self: flex-end; background: #e9ecef; color: #333; }
+
+.chat-input-bar { padding: 15px; display: flex; gap: 10px; border-top: 1px solid #eee; }
+.chat-input-bar input { flex: 1; border: 1px solid #ddd; padding: 10px; border-radius: 5px; outline: none; }
+.chat-input-bar button { background: #1e3c72; color: white; border: none; padding: 0 20px; border-radius: 5px; cursor: pointer; }

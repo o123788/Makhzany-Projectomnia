@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link rel="stylesheet" href="Style.CSS">
+    <meta name="موقع الكتروني للربط بين قسمي المخازن والمشتريات " content="موقع الكتروني يعمل علي عرض كل ما يحتويه قسم المخازن بحيث يستطيع كلا من الموظفين والدكاترة والشئون والمعيدين من طلب ما يريدونه الكترونيا">
+    <meta name="keywords" content="">
+    <link rel="shortcut icon" href="media/logo.jpg" stype="icon"> 
+    <title>MAKHZANY</title>
+</head>
+
+<body>
+
+    <!-- اللوجوهات -->
+    <img src="media/WhatsApp_Image_2026-04-14_at_14.21.45-removebg-preview.png" class="logo right-logo" alt="">
+    <img src="media/MU-1.png" class="logo left-logo" alt="">
+
+    <!-- العنوان -->
+   <!-- الكارت الزجاجي المطور - تصميم ناعم وفخم -->
+<div style="display: flex; justify-content: center; margin: 40px 0; font-family: 'Segoe UI', Tahoma, sans-serif;">
+    <div onclick="openProjectModal()" style="
+        background: rgba(255, 255, 255, 0.15); 
+        backdrop-filter: blur(15px); 
+        -webkit-backdrop-filter: blur(15px);
+        border: 1px solid rgba(255, 255, 255, 0.3);
+        color: white; 
+        padding: 30px 70px; 
+        border-radius: 25px; 
+        cursor: pointer; 
+        box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2); 
+        display: flex; 
+        align-items: center; 
+        gap: 25px; 
+        transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); 
+        direction: rtl;
+    " onmouseover="this.style.transform='scale(1.05)'; this.style.background='rgba(255, 255, 255, 0.25)'" 
+       onmouseout="this.style.transform='scale(1)'; this.style.background='rgba(255, 255, 255, 0.15)'">
+        
+        <div style="font-size: 45px; filter: drop-shadow(0 0 10px rgba(255,255,255,0.5));">🎓</div>
+        
+        <div style="text-align: right;">
+            <div style="font-size: 14px; opacity: 0.8; font-weight: 500; letter-spacing: 1px; margin-bottom: 4px; color: #fff;">مشروع تخرج 2026</div>
+            <div style="font-size: 28px; font-weight: 900; text-shadow: 2px 2px 10px rgba(0,0,0,0.3); color: #fff; line-height: 1.2;">
+                نظام الربط الإلكتروني للمخازن والطلبات
+            </div>
+        </div>
+        
+        <div style="font-size: 20px; background: rgba(255,255,255,0.2); padding: 10px; border-radius: 50%; margin-right: 15px;">✨</div>
+    </div>
+</div>
+
+<!-- النافذة المنبثقة (Popup) - بتنسيق "التغييرات" المطلوب -->
+<div id="projectModal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.8); z-index: 10000; backdrop-filter: blur(10px); direction: rtl;">
+    <div style="background: #fff; width: 90%; max-width: 800px; margin: 30px auto; border-radius: 30px; overflow: hidden; position: relative; box-shadow: 0 30px 70px rgba(0,0,0,0.6); font-family: 'Segoe UI', sans-serif; animation: popIn 0.5s cubic-bezier(0.26, 0.53, 0.74, 1.48);">
+        
+        <span onclick="closeProjectModal()" style="position: absolute; top: 20px; left: 25px; font-size: 40px; cursor: pointer; color: #fff; z-index: 11; text-shadow: 0 0 10px rgba(0,0,0,0.5);">&times;</span>
+        
+        <div style="background: linear-gradient(135deg, #1e3c72, #2a5298); color: white; padding: 45px 25px; text-align: center;">
+            <h2 style="margin: 0; font-size: 1.8em; font-weight: 800; line-height: 1.4;">مشروع للربط بين قسمي المخازن والطلبات بكلية التربية النوعية</h2>
+        </div>
+
+        <div style="padding: 40px; max-height: 70vh; overflow-y: auto; text-align: right; line-height: 1.9; color: #2c3e50;">
+            
+            <h3 style="color: #1e3c72; border-right: 6px solid #1e3c72; padding-right: 15px; font-size: 1.4em; font-weight: 800;">🔍 وصف فكرة المشروع</h3>
+            <p style="font-size: 1.15em; margin-bottom: 30px; font-weight: 500;">نظام إلكتروني (موقع ويب) للربط بين المخازن والمشتريات.</p>
+
+            <h3 style="color: #1e3c72; border-right: 6px solid #1e3c72; padding-right: 15px; font-size: 1.4em; font-weight: 800;">🎯 الأهداف</h3>
+            <p style="font-size: 1.15em; margin-bottom: 30px;">تسهيل إدارة ومتابعة طلبات المخازن بشكل إلكتروني من خلال نظام يربط بين الأقسام المختلفة ويوفر سرعة ودقة في التنفيذ.</p>
+
+            <h3 style="color: #e67e22; border-right: 6px solid #e67e22; padding-right: 15px; font-size: 1.4em; font-weight: 800;">🔄 التغييرات</h3>
+            <div style="background: #fdfaf5; padding: 30px; border-radius: 20px; border-right: 8px solid #e67e22; font-size: 1.1em; margin-bottom: 30px; box-shadow: inset 0 0 10px rgba(0,0,0,0.02);">
+                <p style="margin-bottom: 15px;">يقوم هذا المشروع على تصميم وتطوير نظام إلكتروني متكامل لإدارة طلبات المخازن داخل المؤسسات التعليمية أو الإدارية، بهدف تحسين كفاءة العمليات الإدارية المرتبطة بطلب وصرف الموارد.</p>
+                <p style="margin-bottom: 15px;">يعتمد النظام على تحويل الإجراءات التقليدية الورقية إلى نظام رقمي تفاعلي، حيث يمكن للمستخدمين تقديم طلباتهم من المستلزمات أو الأدوات بشكل إلكتروني، مع تحديد نوع الطلب وتفاصيله.</p>
+                <p style="margin-bottom: 15px;">يقوم النظام بعد ذلك بمعالجة هذه الطلبات وتوجيهها تلقائيًا إلى الجهة المختصة، وذلك من خلال تصنيف الطلبات إلى أنواع مختلفة من المخازن مثل: 
+                    <b>مخزن المستهلك، مخزن المستديم، المخزن المالي، والمخزن الخردة.</b>
+                </p>
+                <p>كما يتيح النظام للجهات الإدارية متابعة الطلبات في الوقت الفعلي، واتخاذ القرارات المناسبة بشأنها، مع تحديث حالة الطلب بشكل مباشر.</p>
+            </div>
+
+            <p style="text-align: center; font-size: 1.25em; font-weight: 700; color: #1e3c72; margin: 40px 0; padding: 25px; background: #f0f4f8; border-radius: 15px; border: 1px dashed #1e3c72;">
+                "يسعى هذا النظام إلى توفير بيئة رقمية متكاملة لإدارة طلبات المخازن بكفاءة وشفافية، بما يتماشى مع متطلبات التحول الرقمي."
+            </p>
+
+            <div style="text-align: center; border-top: 2px solid #eee; padding-top: 40px;">
+                <p style="font-size: 1.4em; margin-bottom: 10px; color: #1e3c72;"><strong>تحت إشراف:</strong> د. حسن الصباغ</p>
+                <p style="color: #777; font-size: 1.1em; margin-bottom: 25px;">إعداد الطالبات:</p>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; font-size: 1.15em; max-width: 600px; margin: 0 auto; text-align: right; font-weight: 600;">
+                    <span>1- أمنية وجيه عكاشه</span>
+                    <span>2- أمنية ياسر عبدالله</span>
+                    <span>3- رحمة حسن محمد</span>
+                    <span>4- رندا رفيق السيد</span>
+                    <span style="grid-column: span 2; text-align: center; color: #2a5298;">5- سها صلاح منصور</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+@keyframes popIn { 
+    0% { opacity: 0; transform: scale(0.9) translateY(-20px); } 
+    100% { opacity: 1; transform: scale(1) translateY(0); } 
+}
+</style>
+
+    <div class="container active" id="container">
+        <div class="form-container sign-up">
+            <form>
+                <h1>انشاء حساب</h1>
+                <div class="social-icons">
+                    <a href="#" class="icon"><i class="fa-brands fa-google"></i></a>
+                    <a href="#" class="icon"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="#" class="icon"><i class="fa-brands fa-github"></i></a>
+                    <a href="#" class="icon"><i class="fa-brands fa-linkedin-in"></i></a>
+                </div>
+                <input type="text" placeholder="Name" id="signup-name">
+                <input type="email" placeholder="Email" id="signup-email">
+                <input type="password" placeholder="Password" id="signup-pass">
+                <select id="user-role" required onchange="handleRoleChange()">
+                    <option value="" disabled selected>اختر الرتبة</option>
+                    <option value="user">مستخدم عادي</option>
+                    <option value="manager">وكيل</option>
+                    <option value="dean">عميد</option>
+                    <option value="storekeeper">أمين مخزن</option>
+                    <option value="president">الرئيس</option>
+                </select>
+
+                <select id="specialization" style="display: none;" required>
+                    <option value="" disabled selected>اختر التخصص</option>
+                    <option value="tech">تكنولوجيا التعليم</option>
+                    <option value="special_tech">تكنولوجيا تعليم ذوي احتياجات</option>
+                    <option value="cs">حاسب آلي</option>
+                    <option value="cs_en">حاسب آلي إنجليزي</option>
+                    <option value="media">إعلام</option>
+                    <option value="theater">مسرح</option>
+                    <option value="art">فنية</option>
+                    <option value="economy">اقتصاد</option>
+                </select>
+
+                <input type="password" id="secret-code" placeholder="أدخل الكود السري" style="display: none;">
+                <button type="button" id="btn-signup-action"> سجل الان</button>
+            </form>
+        </div>
+
+        <div class="form-container sign-in">
+            <form>
+                <h1>تسجيل الدخول</h1>
+                <div class="social-icons">
+                    <a href="#" class="icon"><i class="fa-brands fa-google"></i></a>
+                    <a href="#" class="icon"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="#" class="icon"><i class="fa-brands fa-github"></i></a>
+                    <a href="#" class="icon"><i class="fa-brands fa-linkedin-in"></i></a>
+                </div>
+                <input type="email" placeholder="Email" id="signin-email">
+                <input type="password" placeholder="Password" id="signin-pass">
+                <a href="#">Forgot Your Password?</a>
+                <button type="button" id="btn-signin-action"> تسجيل الدخول</button>
+            </form>
+        </div>
+
+        <div class="toggle-container">
+            <div class="toggle">
+                <div class="toggle-panel toggle-left">
+                    <h1> !اهلا بعودتك</h1>
+                    <p>ادخل بيانات الشخصية لاستخدام جميع مميزات الموقع</p>
+                    <button class="hidden" id="login"> تسجيل الدخول</button>
+                </div>
+                <div class="toggle-panel toggle-right">
+                    <h1>مرحبا بك </h1>
+                    <p>سجل باستخدام بياناتك الشخصية لاستخدام جميع مميزات الموقع</p>
+                    <button class="hidden" id="register"> سجل الان</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="INDEX.JS"></script>
+</body>
+</html>

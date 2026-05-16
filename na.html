@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>MAKHZANY - Final Version</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root { 
+            --main-color: #0984e3; 
+            --accent-red: #d63031; 
+            --bg-light: #f4f7f6; 
+            --nav-height: 90px;
+        }
+        body { font-family: 'Segoe UI', sans-serif; margin: 0; background: var(--bg-light); }
+
+        .makhzany-navbar {
+            display: flex; align-items: center; justify-content: space-between;
+            padding: 0 40px; background: white; height: var(--nav-height);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.04); direction: rtl;
+            position: relative; top: 0; z-index: 1000;
+        }
+
+        /* اللوجو يميناً */
+        .brand-area { flex: 0 0 auto; }
+        .brand-link { 
+            display: inline-block; text-decoration: none; color: var(--main-color); 
+            font-size: 30px; font-weight: 900; transition: all 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55); 
+        }
+        .brand-link:hover { 
+            color: #000; transform: rotate(-7deg) scale(1.1);
+            filter: drop-shadow(0 10px 15px rgba(9, 132, 227, 0.3));
+        }
+
+        /* المنتصف المطلق: البحث والتاريخ */
+        .center-tools { 
+            position: absolute; left: 50%; transform: translateX(-50%);
+            display: flex; align-items: center; gap: 80px; /* مسافة متوازنة بينهما */
+        }
+
+        .search-wrapper { position: relative; width: 260px; /* تصغير مربع البحث */ }
+        .search-wrapper input {
+            width: 100%; padding: 11px 40px 11px 15px; border-radius: 12px;
+            border: 2px solid #f1f2f6; outline: none; transition: 0.3s; font-weight: 600; font-size: 14px;
+        }
+        .search-wrapper input:focus { border-color: var(--main-color); background: #fff; box-shadow: 0 4px 12px rgba(9, 132, 227, 0.08); }
+
+        .live-clock { 
+            font-size: 13.5px; font-weight: 800; color: #0277bd; background: #e1f5fe; 
+            padding: 10px 20px; border-radius: 12px; border: 1.5px solid #b3e5fc;
+            display: flex; align-items: center; gap: 10px; white-space: nowrap;
+        }
+
+        /* الأيقونات يساراً */
+        .actions-area { 
+            display: flex; align-items: center; gap: 12px; flex-direction: row-reverse; 
+        }
+        
+        .nav-icon-btn { 
+            position: relative; cursor: pointer; color: #636e72; width: 50px; height: 50px;
+            display: flex; align-items: center; justify-content: center;
+            border-radius: 15px; transition: 0.3s; background: #fff; border: 1px solid #f1f2f6;
+            font-size: 21px;
+        }
+        .nav-icon-btn:hover { 
+            transform: translateY(-5px); border-color: var(--main-color); color: var(--main-color);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.06);
+        }
+
+        .logout-btn:hover { color: var(--accent-red) !important; border-color: var(--accent-red) !important; }
+
+        .user-circle { 
+            background: linear-gradient(135deg, var(--main-color), #00d2ff); 
+            color: white; width: 36px; height: 36px; border-radius: 10px; 
+            display: flex; align-items: center; justify-content: center; font-weight: 900; 
+        }
+
+        /* القوائم المنسدلة */
+        .nav-dropdown {
+            display: none; position: absolute; top: 80px; left: 0; width: 330px;
+            background: white; border-radius: 20px; border: 1px solid #eee;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.12); z-index: 1001; animation: slideUp 0.3s ease;
+        }
+
+        @keyframes slideUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        .drop-header { 
+            padding: 18px; background: #fcfcfc; font-weight: 900; border-bottom: 1px solid #eee; 
+            display: flex; justify-content: space-between; align-items: center;
+        }
+
+        .btn-clear-all { font-size: 12px; color: var(--accent-red); cursor: pointer; font-weight: 700; }
+        
+        .form-edit { padding: 22px; }
+        .form-edit label { font-size: 13px; font-weight: 800; display: block; margin-bottom: 6px; }
+        .input-group { position: relative; margin-bottom: 18px; }
+        .input-group input { width: 100%; padding: 13px; padding-left: 42px; border: 1.5px solid #eee; border-radius: 12px; box-sizing: border-box; font-weight: 600; }
+        .toggle-pass { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); cursor: pointer; color: #b2bec3; }
+
+        .btn-update { width: 100%; background: var(--main-color); color: white; border: none; padding: 14px; border-radius: 12px; cursor: pointer; font-weight: 900; transition: 0.3s; }
+        .btn-update:hover { background: #000; }
+    </style>
+</head>
+<body>
+
+    <nav class="makhzany-navbar">
+        <!-- يمين: اسم الموقع -->
+        <div class="brand-area">
+            <a href="Index.HTML" class="brand-link">MAKHZANY</a>
+        </div>
+
+        <!-- المنتصف الحقيقي: البحث والتاريخ -->
+        <div class="center-tools">
+            <div class="search-wrapper">
+                <i class="fa-solid fa-magnifying-glass" style="position: absolute; right: 14px; top: 50%; transform: translateY(-50%); color: var(--main-color); font-size: 14px;"></i>
+                <input type="text" placeholder="البحث السريع...">
+            </div>
+
+            <div id="liveClock" class="live-clock">
+                <i class="fa-solid fa-calendar-check"></i>
+                <span id="dateText">...</span>
+            </div>
+        </div>
+
+        <!-- يسار: الأيقونات -->
+        <div class="actions-area">
+            <div style="position: relative;">
+                <div class="nav-icon-btn" id="btnUser">
+                    <div id="userInitials" class="user-circle">؟</div>
+                </div>
+                <div id="dropUser" class="nav-dropdown">
+                    <div class="drop-header">الملف الشخصي</div>
+                    <div class="form-edit">
+                        <label>الاسم الجديد:</label>
+                        <div class="input-group"><input type="text" id="newName" placeholder="أدخل الاسم"></div>
+                        <label>كلمة مرور جديدة:</label>
+                        <div class="input-group">
+                            <input type="password" id="newPass" placeholder="أدخل كلمة المرور الجديدة">
+                            <i class="fa-solid fa-eye-slash toggle-pass" id="eyeIcon"></i>
+                        </div>
+                        <button class="btn-update" id="btnSaveData">حفظ البيانات</button>
+                    </div>
+                </div>
+            </div>
+
+            <div style="position: relative;">
+                <div class="nav-icon-btn" id="btnNotif">
+                    <i class="fa-solid fa-bell"></i>
+                    <span id="countBadge" style="position:absolute; top:-2px; right:-2px; background:var(--accent-red); color:white; font-size:10px; min-width:18px; height:18px; border-radius:50%; display:none; align-items:center; justify-content:center; border:2px solid white; font-weight:bold;">0</span>
+                </div>
+                <div id="dropNotif" class="nav-dropdown">
+                    <div class="drop-header">
+                        <span>الإشعارات</span>
+                        <span class="btn-clear-all" id="btnDeleteAll"><i class="fa-solid fa-trash-can"></i> مسح الكل</span>
+                    </div>
+                    <div id="listContainer" style="max-height:260px; overflow-y:auto; padding:10px;"></div>
+                </div>
+            </div>
+
+            <div class="nav-icon-btn" title="المساعدة">
+                <i class="fa-solid fa-circle-question"></i>
+            </div>
+
+            <div class="nav-icon-btn logout-btn" title="خروج" id="btnLogout">
+                <i class="fa-solid fa-right-from-bracket"></i>
+            </div>
+        </div>
+    </nav>
+
+<script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+    import { getDatabase, ref, onValue, remove } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-database.js";
+
+    const firebaseConfig = {
+        apiKey: "AIzaSyCCBoPAu7KHEoCHnP7xyi9GjCXr5A2-APc",
+        authDomain: "storesystem-1c91e.firebaseapp.com",
+        databaseURL: "https://storesystem-1c91e-default-rtdb.firebaseio.com",
+        projectId: "storesystem-1c91e",
+        appId: "1:935876936635:web:44b90cdd2840a1b68efa9e"
+    };
+    const app = initializeApp(firebaseConfig);
+    const db = getDatabase(app);
+
+    function updateTime() {
+        const opt = { weekday: 'long', year: 'numeric', month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit' };
+        document.getElementById('dateText').innerText = new Date().toLocaleDateString('ar-EG', opt);
+    }
+    setInterval(updateTime, 1000); updateTime();
+
+    const stored = JSON.parse(localStorage.getItem('userProfile') || '{"name":"أمنية"}');
+    document.getElementById('newName').value = stored.name || "";
+    document.getElementById('userInitials').innerText = (stored.name || "أ").charAt(0).toUpperCase();
+
+    const nRef = ref(db, `notifications/${stored.name.trim()}`);
+    onValue(nRef, (snap) => {
+        const list = document.getElementById('listContainer');
+        const badge = document.getElementById('countBadge');
+        list.innerHTML = snap.exists() ? "" : "<p style='text-align:center; color:#999; font-size:12px;'>لا توجد إشعارات</p>";
+        let c = 0;
+        if(snap.exists()) {
+            Object.entries(snap.val()).reverse().forEach(([id, m]) => {
+                c++;
+                list.innerHTML += `<div style="padding:12px; border-bottom:1px solid #f9f9f9; font-size:13px;">${m.message}</div>`;
+            });
+        }
+        badge.innerText = c;
+        badge.style.display = c > 0 ? 'flex' : 'none';
+    });
+
+    document.getElementById('btnDeleteAll').onclick = () => { if(confirm("حذف كل الإشعارات؟")) remove(nRef); };
+
+    document.getElementById('btnLogout').onclick = () => {
+        if(confirm("هل أنت متأكد أنك تريد تسجيل الخروج؟")) window.location.href = 'login.html';
+    };
+
+    document.getElementById('btnSaveData').onclick = () => {
+        const n = document.getElementById('newName').value;
+        const p = document.getElementById('newPass').value;
+        if(!p) { alert("ادخلي كلمة المرور الجديدة"); return; }
+        localStorage.setItem('userProfile', JSON.stringify({ name: n, password: p }));
+        alert("تم التحديث ✨"); location.reload();
+    };
+
+    const eye = document.getElementById('eyeIcon');
+    const pInp = document.getElementById('newPass');
+    eye.onclick = () => {
+        const isP = pInp.type === 'password';
+        pInp.type = isP ? 'text' : 'password';
+        eye.className = isP ? 'fa-solid fa-eye toggle-pass' : 'fa-solid fa-eye-slash toggle-pass';
+    };
+
+    const menu = (b, d) => {
+        document.getElementById(b).onclick = (e) => {
+            e.stopPropagation();
+            const el = document.getElementById(d);
+            const vis = el.style.display === 'block';
+            document.querySelectorAll('.nav-dropdown').forEach(x => x.style.display = 'none');
+            el.style.display = vis ? 'none' : 'block';
+        };
+    };
+    menu('btnUser', 'dropUser'); menu('btnNotif', 'dropNotif');
+    document.onclick = () => document.querySelectorAll('.nav-dropdown').forEach(x => x.style.display = 'none');
+    document.querySelectorAll('.nav-dropdown').forEach(d => d.onclick = e => e.stopPropagation());
+</script>
+</body>
+</html>

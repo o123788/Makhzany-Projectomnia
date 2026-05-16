@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+ <html lang="ar" dir="rtl"></html>
+<head>
+    <meta charset="UTF-8">
+    <title> مخزن المستهلك</title>
+        <link rel="shortcut icon" href="media/logo.jpg" stype="icon"> 
+   <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+            <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+            <link rel="shortcut icon" href="media/logo.jpg" stype="icon"> 
+    <link rel="stylesheet" href="om.css">
+    
+</head>
+<body>
+<head>
+
+    <style>
+        :root { 
+            --main-color: #0984e3; 
+            --accent-red: #d63031; 
+            --bg-light: #f4f7f6; 
+            --nav-height: 90px;
+        }
+        body { font-family: 'Segoe UI', sans-serif; margin: 0; background: var(--bg-light); }
+
+        .makhzany-navbar {
+            display: flex; align-items: center; justify-content: space-between;
+            padding: 0 40px; background: white; height: var(--nav-height);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.04); direction: rtl;
+            position: relative; top: 0; z-index: 1000;
+        }
+
+        /* اللوجو يميناً */
+        .brand-area { flex: 0 0 auto; }
+        .brand-link { 
+            display: inline-block; text-decoration: none; color: var(--main-color); 
+            font-size: 30px; font-weight: 900; transition: all 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55); 
+        }
+        .brand-link:hover { 
+            color: #000; transform: rotate(-7deg) scale(1.1);
+            filter: drop-shadow(0 10px 15px rgba(9, 132, 227, 0.3));
+        }
+
+        /* المنتصف المطلق: البحث والتاريخ */
+        .center-tools { 
+            position: absolute; left: 50%; transform: translateX(-50%);
+            display: flex; align-items: center; gap: 80px; /* مسافة متوازنة بينهما */
+        }
+
+        .search-wrapper { position: relative; width: 260px; /* تصغير مربع البحث */ }
+        .search-wrapper input {
+            width: 100%; padding: 11px 40px 11px 15px; border-radius: 12px;
+            border: 2px solid #f1f2f6; outline: none; transition: 0.3s; font-weight: 600; font-size: 14px;
+        }
+        .search-wrapper input:focus { border-color: var(--main-color); background: #fff; box-shadow: 0 4px 12px rgba(9, 132, 227, 0.08); }
+
+        .live-clock { 
+            font-size: 13.5px; font-weight: 800; color: #0277bd; background: #e1f5fe; 
+            padding: 10px 20px; border-radius: 12px; border: 1.5px solid #b3e5fc;
+            display: flex; align-items: center; gap: 10px; white-space: nowrap;
+        }
+
+        /* الأيقونات يساراً */
+        .actions-area { 
+            display: flex; align-items: center; gap: 12px; flex-direction: row-reverse; 
+        }
+        
+        .nav-icon-btn { 
+            position: relative; cursor: pointer; color: #636e72; width: 50px; height: 50px;
+            display: flex; align-items: center; justify-content: center;
+            border-radius: 15px; transition: 0.3s; background: #fff; border: 1px solid #f1f2f6;
+            font-size: 21px;
+        }
+        .nav-icon-btn:hover { 
+            transform: translateY(-5px); border-color: var(--main-color); color: var(--main-color);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.06);
+        }
+
+        .logout-btn:hover { color: var(--accent-red) !important; border-color: var(--accent-red) !important; }
+
+        .user-circle { 
+            background: linear-gradient(135deg, var(--main-color), #00d2ff); 
+            color: white; width: 36px; height: 36px; border-radius: 10px; 
+            display: flex; align-items: center; justify-content: center; font-weight: 900; 
+        }
+
+        /* القوائم المنسدلة */
+        .nav-dropdown {
+            display: none; position: absolute; top: 80px; left: 0; width: 330px;
+            background: white; border-radius: 20px; border: 1px solid #eee;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.12); z-index: 1001; animation: slideUp 0.3s ease;
+        }
+
+        @keyframes slideUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        .drop-header { 
+            padding: 18px; background: #fcfcfc; font-weight: 900; border-bottom: 1px solid #eee; 
+            display: flex; justify-content: space-between; align-items: center;
+        }
+
+        .btn-clear-all { font-size: 12px; color: var(--accent-red); cursor: pointer; font-weight: 700; }
+        
+        .form-edit { padding: 22px; }
+        .form-edit label { font-size: 13px; font-weight: 800; display: block; margin-bottom: 6px; }
+        .input-group { position: relative; margin-bottom: 18px; }
+        .input-group input { width: 100%; padding: 13px; padding-left: 42px; border: 1.5px solid #eee; border-radius: 12px; box-sizing: border-box; font-weight: 600; }
+        .toggle-pass { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); cursor: pointer; color: #b2bec3; }
+
+        .btn-update { width: 100%; background: var(--main-color); color: white; border: none; padding: 14px; border-radius: 12px; cursor: pointer; font-weight: 900; transition: 0.3s; }
+        .btn-update:hover { background: #000; }
+    </style>
+</head>
+<body>
+
+    <nav class="makhzany-navbar">
+        <!-- يمين: اسم الموقع -->
+        <div class="brand-area">
+            <a href="Index.HTML" class="brand-link">MAKHZANY</a>
+        </div>
+
+        <!-- المنتصف الحقيقي: البحث والتاريخ -->
+        <div class="center-tools">
+            <div class="search-wrapper">
+                <i class="fa-solid fa-magnifying-glass" style="position: absolute; right: 14px; top: 50%; transform: translateY(-50%); color: var(--main-color); font-size: 14px;"></i>
+                <input type="text" placeholder="البحث السريع...">
+            </div>
+
+            <div id="liveClock" class="live-clock">
+                <i class="fa-solid fa-calendar-check"></i>
+                <span id="dateText">...</span>
+            </div>
+        </div>
+
+        <!-- يسار: الأيقونات -->
+        <div class="actions-area">
+            <div style="position: relative;">
+                <div class="nav-icon-btn" id="btnUser">
+                    <div id="userInitials" class="user-circle">؟</div>
+                </div>
+                <div id="dropUser" class="nav-dropdown">
+                    <div class="drop-header">الملف الشخصي</div>
+                    <div class="form-edit">
+                        <label>الاسم الجديد:</label>
+                        <div class="input-group"><input type="text" id="newName" placeholder="أدخل الاسم"></div>
+                        <label>كلمة مرور جديدة:</label>
+                        <div class="input-group">
+                            <input type="password" id="newPass" placeholder="أدخل كلمة المرور الجديدة">
+                            <i class="fa-solid fa-eye-slash toggle-pass" id="eyeIcon"></i>
+                        </div>
+                        <button class="btn-update" id="btnSaveData">حفظ البيانات</button>
+                    </div>
+                </div>
+            </div>
+
+            <div style="position: relative;">
+                <div class="nav-icon-btn" id="btnNotif">
+                    <i class="fa-solid fa-bell"></i>
+                    <span id="countBadge" style="position:absolute; top:-2px; right:-2px; background:var(--accent-red); color:white; font-size:10px; min-width:18px; height:18px; border-radius:50%; display:none; align-items:center; justify-content:center; border:2px solid white; font-weight:bold;">0</span>
+                </div>
+                <div id="dropNotif" class="nav-dropdown">
+                    <div class="drop-header">
+                        <span>الإشعارات</span>
+                        <span class="btn-clear-all" id="btnDeleteAll"><i class="fa-solid fa-trash-can"></i> مسح الكل</span>
+                    </div>
+                    <div id="listContainer" style="max-height:260px; overflow-y:auto; padding:10px;"></div>
+                </div>
+            </div>
+
+         <a href="help.html" style="text-decoration: none; color: inherit;">
+    <div class="nav-icon-btn" title="المساعدة">
+        <i class="fa-solid fa-circle-question"></i>
+    </div>
+</a>
+
+            <div class="nav-icon-btn logout-btn" title="خروج" id="btnLogout">
+                <i class="fa-solid fa-right-from-bracket"></i>
+            </div>
+        </div>
+    </nav>
+
+<script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+    import { getDatabase, ref, onValue, remove } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-database.js";
+
+ 
+    const app = initializeApp(firebaseConfig);
+    const db = getDatabase(app);
+
+    function updateTime() {
+        const opt = { weekday: 'long', year: 'numeric', month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit' };
+        document.getElementById('dateText').innerText = new Date().toLocaleDateString('ar-EG', opt);
+    }
+    setInterval(updateTime, 1000); updateTime();
+
+    const stored = JSON.parse(localStorage.getItem('userProfile') || '{"name":"أمنية"}');
+    document.getElementById('newName').value = stored.name || "";
+    document.getElementById('userInitials').innerText = (stored.name || "أ").charAt(0).toUpperCase();
+
+    const nRef = ref(db, `notifications/${stored.name.trim()}`);
+    onValue(nRef, (snap) => {
+        const list = document.getElementById('listContainer');
+        const badge = document.getElementById('countBadge');
+        list.innerHTML = snap.exists() ? "" : "<p style='text-align:center; color:#999; font-size:12px;'>لا توجد إشعارات</p>";
+        let c = 0;
+        if(snap.exists()) {
+            Object.entries(snap.val()).reverse().forEach(([id, m]) => {
+                c++;
+                list.innerHTML += `<div style="padding:12px; border-bottom:1px solid #f9f9f9; font-size:13px;">${m.message}</div>`;
+            });
+        }
+        badge.innerText = c;
+        badge.style.display = c > 0 ? 'flex' : 'none';
+    });
+
+    document.getElementById('btnDeleteAll').onclick = () => { if(confirm("حذف كل الإشعارات؟")) remove(nRef); };
+
+    document.getElementById('btnLogout').onclick = () => {
+        if(confirm("هل أنت متأكد أنك تريد تسجيل الخروج؟")) window.location.href = 'index.html';
+    };
+
+    document.getElementById('btnSaveData').onclick = () => {
+        const n = document.getElementById('newName').value;
+        const p = document.getElementById('newPass').value;
+        if(!p) { alert("ادخلي كلمة المرور الجديدة"); return; }
+        localStorage.setItem('userProfile', JSON.stringify({ name: n, password: p }));
+        alert("تم التحديث ✨"); location.reload();
+    };
+
+    const eye = document.getElementById('eyeIcon');
+    const pInp = document.getElementById('newPass');
+    eye.onclick = () => {
+        const isP = pInp.type === 'password';
+        pInp.type = isP ? 'text' : 'password';
+        eye.className = isP ? 'fa-solid fa-eye toggle-pass' : 'fa-solid fa-eye-slash toggle-pass';
+    };
+
+    const menu = (b, d) => {
+        document.getElementById(b).onclick = (e) => {
+            e.stopPropagation();
+            const el = document.getElementById(d);
+            const vis = el.style.display === 'block';
+            document.querySelectorAll('.nav-dropdown').forEach(x => x.style.display = 'none');
+            el.style.display = vis ? 'none' : 'block';
+        };
+    };
+    menu('btnUser', 'dropUser'); menu('btnNotif', 'dropNotif');
+    document.onclick = () => document.querySelectorAll('.nav-dropdown').forEach(x => x.style.display = 'none');
+    document.querySelectorAll('.nav-dropdown').forEach(d => d.onclick = e => e.stopPropagation());
+</script>
+</body>
+
+
+
+
+
+
+
+
+
+
+
+
+    <h1 class="main-title">📦قسم الادوات المكتبيه</h1>
+
+<div id="stationery-container" class="cards-grid">
+
+    <!-- قسم الأدوات المكتبية -->
+    <div class="cards">
+       <div class="card" onclick="addToCart('قلم جاف أحمر')">
+    <img src="media/قلم احمر.jpeg" alt="قلم جاف أحمر" class="card-img">
+    <div class="card-name">قلم جاف أحمر</div>
+</div>
+
+<div class="card" onclick="addToCart('قلم جاف أزرق')">
+    <img src="media/قلم ازرق.jpeg" alt="قلم جاف أزرق" class="card-img">
+    <div class="card-name">قلم جاف ازرق</div>
+</div>
+
+<div class="card" onclick="addToCart('قلم جاف أسود')">
+    <img src="media/قلم اسود.jpeg" alt="قلم جاف أسود" class="card-img">
+    <div class="card-name">قلم جاف أسود</div>
+</div>
+
+<div class="card" onclick="addToCart('A4 ورق ')">
+    <img src="media/ورق_4-removebg-preview.png" alt="A4 ورق " class="card-img">
+    <div class="card-name">A4 ورق  </div>
+</div>
+
+<div class="card" onclick="addToCart('A3 ورق ')">
+    <img src="media/3a.png" alt="A3 ورق " class="card-img">
+    <div class="card-name">A3 ورق  </div>
+</div>
+
+<div class="card" onclick="addToCart('دوسية')">
+    <img src="media/ملف دوسية.png" alt="دوسية" class="card-img">
+    <div class="card-name">دوسية </div>
+</div>
+
+<div class="card" onclick="addToCart('أكلاسير')">
+    <img src="media/اكلاسير.jpeg" alt="أكلاسير" class="card-img">
+    <div class="card-name">أكلاسير </div>
+</div>
+
+<div class="card" onclick="addToCart('سولتيب')">
+    <img src="media/لازق.jpeg" alt="سولتيب" class="card-img">
+    <div class="card-name">سولتيب </div>
+</div>
+
+<div class="card" onclick="addToCart('ظرف أصفر فلوسكاب')">
+    <img src="media/اصفر-removebg-preview.png" alt="ظرف أصفر فلوسكاب" class="card-img">
+    <div class="card-name">ظرف أصفر فلوسكاب </div>
+</div>
+
+<div class="card" onclick="addToCart('ظرف أبيض فلوسكاب')">
+    <img src="media/ظرف_ابيض-removebg-preview.png" alt="ظرف أبيض فلوسكاب" class="card-img">
+    <div class="card-name">ظرف أبيض فلوسكاب </div>
+</div>
+
+<div class="card" onclick="addToCart(' قطر كبير ')">
+    <img src="media/مشرط.webp" alt="قطر كبير" class="card-img">
+    <div class="card-name">قطر كبير   </div>
+</div>
+
+<div class="card" onclick="addToCart(' 2015HP حبر طابعة   ')">
+    <img src="media/طابعه_2015-removebg-preview.png" alt="  2015HP حبر طابعة  " class="card-img">
+    <div class="card-name"> 2015HP حبر طابعة    </div>
+</div>
+
+<div class="card" onclick="addToCart(' 1020HP حبر طابعة   ')">
+    <img src="media/حبر طابعه 1020.jpeg" alt="  1020HP حبر طابعة  " class="card-img">
+    <div class="card-name"> 1020HP حبر طابعة    </div>
+</div>
+
+<div class="card" onclick="addToCart('  ملفات بلاستيك ')">
+    <img src="media/ملف شفاف.png" alt="  ملفات بلاستيك  " class="card-img">
+    <div class="card-name"> ملفات بلاستيك   </div>
+</div>
+
+<div class="card" onclick="addToCart(' رول ماستير  ')">
+    <img src="media/رول.jpeg" alt="  رول ماستير " class="card-img">
+    <div class="card-name"> رول ماستير   </div>
+</div> 
+</div>
+    </div>
+<h1 class="main-title">🧴 قسم ادوات النظافه</h1>
+<div id="cleaning-container" class="cards-grid">
+
+<!-- هنا الكاردات -->
+<div class="cards">
+
+
+<div class="card" onclick="addToCart('كلور 1 لتر')">
+    <img src="media/لتر كلور.jpeg" alt="  كلور 1 لتر" class="card-img">
+    <div class="card-name">  كلور 1 لتر</div>
+</div>
+
+<div class="card" onclick="addToCart('اكياس قمامه')">
+    <img src="media/اكياس القمامه.jpeg" alt=" اكياس قمامه " class="card-img">
+    <div class="card-name">  اكياس قمامه</div>
+</div>
+
+<div class="card" onclick="addToCart('  ملمع اساس')">
+    <img src="media/مبمع اساس.jpeg" alt="  ملمع اساس" class="card-img">
+    <div class="card-name">  ملمع اساس</div>
+</div>
+     
+<div class="card" onclick="addToCart('  ملمع زجاج')">
+    <img src="media/ملمع زجاج.jpeg" alt="  ملمع زجاج" class="card-img">
+    <div class="card-name">  ملمع زجاج</div>
+</div>
+
+<div class="card" onclick="addToCart('  ليفه بلاستيك' )">
+    <img src="media/ليفة.jpeg" alt=" ليفه بلاستيك " class="card-img">
+    <div class="card-name">  ليفه بلاستيك</div>
+</div>
+
+<div class="card" onclick="addToCart('  زعافه بلاستيك' )">
+    <img src="media/زعافة.jpeg" alt=" زعافه بلاستيك " class="card-img">
+    <div class="card-name">  زعافه بلاستيك</div>
+</div>
+
+<div class="card" onclick="addToCart('  مبيد  حشري' )">
+    <img src="media/مبيد حشري.jpeg" alt="  مبيد حشري " class="card-img">
+    <div class="card-name">   مبيد حشري</div>
+</div>
+   
+<div class="card" onclick="addToCart('   فوطه صفراء' )">
+    <img src="media/فوطة.jpeg" alt="  فوطه صفراء " class="card-img">
+    <div class="card-name">   فوطه صفراء</div>
+</div>
+
+<div class="card" onclick="addToCart('  سائل مطهر قاتل للبكتيريا  ' )">
+    <img src="media/سائل-removebg-preview.png" alt=" سائل مطهر قاتل للبكتيريا   " class="card-img">
+    <div class="card-name">   سائل مطهر قاتل للبكتيريا </div>
+</div>
+
+<div class="card" onclick="addToCart('     معطر أرضيات    ' )">
+    <img src="media/معطر.jpeg" alt="   معطر أرضيات     " class="card-img">
+    <div class="card-name">     معطر أرضيات   </div>
+</div>
+
+<div class="card" onclick="addToCart('      علب مناديل    ' )">
+    <img src="media/علبة.jpeg" alt="      علب مناديل   " class="card-img">
+    <div class="card-name">       علب مناديل  </div>
+</div>
+
+<div class="card" onclick="addToCart('     سلك ألمونيوم     ' )">
+    <img src="media/سلك.jpeg" alt="       سلك ألمونيوم  " class="card-img">
+    <div class="card-name">       سلك ألمونيوم  </div>
+</div>
+
+<div class="card" onclick="addToCart('         مساحه  ' )">
+    <img src="media/مساحة-removebg-preview.png" alt="        مساحه  " class="card-img">
+    <div class="card-name">       مساحه   </div>
+</div>
+
+<div class="card" onclick="addToCart('         مقشه  ' )">
+    <img src="media/مقشة.jpeg" alt="        مقشه  " class="card-img">
+    <div class="card-name">       مقشه   </div>
+</div>
+
+<div class="card" onclick="addToCart('         جاروف  ' )">
+    <img src="media/جاروف.jpeg" alt="        جاروف " class="card-img">
+    <div class="card-name">       جاروف    </div>
+</div>  
+</div>
+    </div>
+
+ <h1 class="main-title">🧹  قسم الشهادات والدهانات</h1>
+ <div id="paints-container" class="cards-grid">
+
+    <div class="cards">
+
+       
+        <div class="card" onclick="addToCart('لائحة الداخلية  للدراسات العليا  ')">
+            <img src="media/3a.png" alt="   لائحة الداخلية  للدراسات العليا " class="card-img">
+            <div class="card-name"> لائحة الداخلية  الجامعة    </div>
+        </div> 
+        <div class="card" onclick="addToCart('شهادات مؤمنه عربى ماجستير ')">
+            <img src="media/ماجيستر.jpeg" alt="  شهادات مؤمنه عربى ماجستير" class="card-img">
+            <div class="card-name"> شهادات مؤمنةعربى ماجستير </div>
+        </div> 
+        <div class="card" onclick="addToCart('شهادات مؤمنه عربى دكتوراه ')">
+            <img src="media/دكتوراه.jpeg" alt="  شهادات مؤمنه عربى دكتوراه" class="card-img">
+            <div class="card-name"> شهادات مؤمنة عربى دكتوراه </div>
+        </div> 
+        <div class="card" onclick="addToCart('سجل جزاءات اعضاء هيئة التدريس ')">
+            <img src="media/3a.png" alt=" سجل جزاءات اعضاء هيئه التدريس" class="card-img">
+            <div class="card-name"> سجل جزاءات اعضاء هيئه التدريس</div>
+        </div> 
+        <div class="card" onclick="addToCart('سجل حوادث ')">
+            <img src="media/حوادث.jpeg" alt=" سجل حوادث   " class="card-img">
+            <div class="card-name"> سجل حوادث </div>
+        </div> 
+        <div class="card" onclick="addToCart(' حسابات استماره 50 ع.ح ')">
+            <img src="media/حسابات 50.jpeg" alt="   حسابات استماره 50 ع.ح   " class="card-img">
+            <div class="card-name"> حسابات استماره 50 ع.ح  </div> 
+        </div>
+        <div class="card" onclick="addToCart(' حسابات استماره 62 ع.ح ')">
+            <img src="media/حسابات 62.jpeg" alt="   حسابات استماره 62 ع.ح   " class="card-img">
+            <div class="card-name"> حسابات استماره 62 ع.ح  </div> 
+        </div> 
+       
+        <div class="card" onclick="addToCart('   رولات دهانات')">
+            <img src="media/رول دهان.jpeg" alt="       رولات دهانات   " class="card-img">
+            <div class="card-name">رولات دهانات</div> 
+        </div> 
+      
+        <div class="card" onclick="addToCart('  جالون ورنيش زجاجي')">
+            <img src="media/جالون-removebg-preview.png" alt="     جالون ورنيش زجاجي " class="card-img">
+            <div class="card-name"> جالون ورنيش زجاجي </div> 
+        </div> 
+        <div class="card" onclick="addToCart('صنفرة')">
+            <img src="media/صنفره-removebg-preview.png" alt="  صنفرة   " class="card-img">
+            <div class="card-name"> صنفرة   </div> 
+        </div> </div> 
+       </div> 
+       
+        
+        
+      
+    </div>
+
+    <!-- السلة -->
+  <div class="cart" id="cart">
+    <div class="cart-icon">🛒</div>
+    <div class="cart-count" id="cart-count">0</div>
+    <div class="cart-dropdown" id="cart-dropdown">
+        <span id="close-cart" style="position: absolute; left: 10px; top: 10px; cursor: pointer; font-size: 20px; color: #888; font-weight: bold;">&times;</span>
+        
+        <h3>سلة التسوق</h3>
+        <ul id="cart-items">
+            <li>السلة فارغة</li>
+        </ul>
+        <button id="checkout">تأكيد الطلب</button>
+    </div>
+</div>
+<script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+<script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
+
+<script>
+  const firebaseConfig = {
+    apiKey: "AIzaSyCCBoPAu7KHEoCHnP7xyi9GjCXr5A2-APc",
+    authDomain: "storesystem-1c91e.firebaseapp.com",
+    databaseURL: "https://storesystem-1c91e-default-rtdb.firebaseio.com",
+    projectId: "storesystem-1c91e",
+    storageBucket: "storesystem-1c91e.firebasestorage.app",
+    messagingSenderId: "935876936635",
+    appId: "1:935876936635:web:44b90cdd2840a1b68efa9e"
+  };
+  
+  // تهيئة Firebase
+  if (!firebase.apps.length) {
+      firebase.initializeApp(firebaseConfig);
+  }
+  console.log("الربط السحابي تم بنجاح ✅");
+</script>
+
+<script src="om.js"></script>
+</body>
+</html>
